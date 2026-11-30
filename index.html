@@ -4,326 +4,882 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZENDRIX — Plateforme multiservices</title>
+<title>ZENDRIX — Trouvez tous vos services</title>
+
 <style>
-:root{--bg:#0b1020;--panel:#151e33;--panel2:#1d2942;--text:#f5f7ff;--muted:#aab5ca;--accent:#8b7cff;--green:#36d6a0;--border:#303c57}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{padding:18px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);background:#10182b;position:sticky;top:0;z-index:5}
-.logo{font-size:25px;font-weight:bold;letter-spacing:2px;color:#a99cff}
-button{border:0;border-radius:10px;padding:11px 16px;background:var(--accent);color:white;font-weight:bold;cursor:pointer;margin:4px}
-button.secondary{background:var(--panel2);border:1px solid var(--border)}
-button.danger{background:#a83c54}
-button.green{background:#178e6b}
-button:hover{filter:brightness(1.12)}
-main{max-width:1100px;margin:28px auto;padding:0 16px}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
-h1,h2,h3{margin-top:0}
-p{color:var(--muted);line-height:1.5}
-input,select,textarea{width:100%;padding:12px;margin:7px 0 14px;background:#0e1729;color:white;border:1px solid var(--border);border-radius:9px;font:inherit}
-textarea{min-height:90px;resize:vertical}
-label{font-size:14px;color:#d5dced}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
-.hidden{display:none!important}
-nav{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:18px}
-nav button{font-size:13px}
-.service-image{width:100%;height:160px;object-fit:cover;border-radius:10px;background:#26334e}
-.price{font-size:20px;font-weight:bold;color:var(--green)}
-.tag{display:inline-block;background:#293653;color:#c7c0ff;padding:5px 9px;border-radius:20px;font-size:12px}
-.small{font-size:13px;color:var(--muted)}
-#notice{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#263653;padding:12px 18px;border-radius:10px;display:none;z-index:10}
-footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
+:root {
+  --primary:#7357e8;
+  --primary-light:#f0edff;
+  --dark:#171525;
+  --muted:#77758a;
+  --bg:#f8f8fc;
+  --white:#fff;
+  --border:#eae8f1;
+  --green:#19a77d;
+  --red:#dc4965;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--dark);
+  font-family:Arial,sans-serif;
+}
+
+header {
+  background:white;
+  border-bottom:1px solid var(--border);
+  padding:15px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.logo {
+  color:var(--primary);
+  font-size:27px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+button {
+  border:0;
+  border-radius:11px;
+  padding:12px 18px;
+  background:var(--primary);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  margin:4px;
+  transition:.2s;
+}
+
+button:hover {filter:brightness(1.08);transform:translateY(-1px)}
+button.secondary {background:white;color:var(--dark);border:1px solid var(--border)}
+button.green {background:var(--green)}
+button.danger {background:var(--red)}
+
+main {
+  max-width:1150px;
+  margin:30px auto;
+  padding:0 18px;
+}
+
+.hidden {display:none!important}
+
+.card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:19px;
+  padding:23px;
+  margin-bottom:18px;
+  box-shadow:0 5px 22px rgba(30,20,70,.035);
+}
+
+h1,h2,h3 {margin-top:0}
+h1 {font-size:clamp(32px,5vw,52px);line-height:1.12}
+h2 {font-size:25px}
+p {color:var(--muted);line-height:1.65}
+
+.hero {
+  background:linear-gradient(125deg,#211b43,#7357e8);
+  color:white;
+  padding:55px 35px;
+  border-radius:25px;
+  margin-bottom:25px;
+}
+
+.hero p {color:#e4ddff;max-width:570px}
+.hero h1 {max-width:650px}
+.hero .tag {background:#ffffff25;color:white}
+
+.tag {
+  display:inline-block;
+  background:var(--primary-light);
+  color:var(--primary);
+  padding:7px 12px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:bold;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:17px;
+}
+
+.category {
+  text-align:left;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.category:hover {border-color:var(--primary);transform:translateY(-3px)}
+
+.category-icon {
+  font-size:30px;
+  margin-bottom:12px;
+}
+
+.category h3 {margin-bottom:5px}
+.category p {font-size:13px;margin:0}
+
+input,select,textarea {
+  display:block;
+  width:100%;
+  padding:14px;
+  margin:8px 0 17px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:white;
+  color:var(--dark);
+  font:inherit;
+}
+
+input:focus,select:focus,textarea:focus {
+  outline:2px solid #d5ccff;
+  border-color:var(--primary);
+}
+
+textarea {min-height:110px;resize:vertical}
+
+label {
+  font-size:14px;
+  font-weight:bold;
+}
+
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin-top:18px;
+}
+
+nav button {
+  font-size:13px;
+  background:#f0edff;
+  color:var(--primary);
+}
+
+nav button.active {
+  background:var(--primary);
+  color:white;
+}
+
+.service-image {
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border-radius:13px;
+  background:var(--primary-light);
+}
+
+.price {
+  color:var(--green);
+  font-size:22px;
+  font-weight:900;
+}
+
+.small {font-size:12px}
+
+.stat {
+  padding:20px;
+  background:var(--primary-light);
+  border-radius:15px;
+}
+
+.stat h3 {
+  color:var(--primary);
+  font-size:30px;
+  margin-bottom:5px;
+}
+
+.empty {
+  text-align:center;
+  padding:35px;
+}
+
+#notice {
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#211b43;
+  color:white;
+  padding:14px 22px;
+  border-radius:12px;
+  display:none;
+  z-index:20;
+  max-width:90%;
+  text-align:center;
+}
+
+footer {
+  text-align:center;
+  padding:30px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+@media(max-width:600px) {
+  header {padding:14px}
+  .logo {font-size:22px}
+  main {padding:0 12px;margin:20px auto}
+  .card {padding:17px}
+  .hero {padding:35px 22px}
+  nav button {flex:1 1 42%}
+}
 </style>
 </head>
+
 <body>
+
 <header>
- <div class="logo">ZENDRIX</div>
- <button class="secondary" onclick="goHome()">Accueil</button>
+  <div class="logo">ZENDRIX.</div>
+  <button class="secondary" onclick="goHome()">Accueil</button>
 </header>
 
 <main>
+
+<!-- ACCUEIL -->
 <section id="home">
- <div class="card">
-  <span class="tag">PLATEFORME MULTISERVICES</span>
-  <h1>Bienvenue sur ZENDRIX</h1>
-  <p>Découvrez des services, trouvez des professionnels et développez votre activité dans plusieurs pays.</p>
-  <button onclick="showRegister('Particulier')">Je suis particulier</button>
-  <button class="green" onclick="showRegister('Professionnel')">Je suis professionnel</button>
-  <button class="secondary" onclick="enterDemo()">Découvrir sans compte</button>
- </div>
- <div class="grid">
-  <div class="card"><h3>🌍 Plusieurs pays</h3><p>France, Centrafrique et Cameroun.</p></div>
-  <div class="card"><h3>🤝 Des services</h3><p>Des particuliers et professionnels réunis.</p></div>
-  <div class="card"><h3>💼 Des opportunités</h3><p>Présentez vos activités et trouvez des clients.</p></div>
- </div>
+
+  <div class="hero">
+    <span class="tag">LA PLATEFORME MULTISERVICES</span>
+    <h1>Tous les services dont vous avez besoin, au même endroit.</h1>
+    <p>Découvrez des professionnels, trouvez des services et développez votre activité avec ZENDRIX.</p>
+    <button onclick="showRegister('Particulier')">Trouver un service</button>
+    <button class="secondary" onclick="showRegister('Professionnel')">Proposer mes services</button>
+  </div>
+
+  <div class="card">
+    <h2>Explorez les services</h2>
+    <p>Des solutions pour vos besoins du quotidien.</p>
+    <div class="grid">
+      <div class="card category" onclick="openCategory('Commerce et achats')">
+        <div class="category-icon">🛍️</div>
+        <h3>Commerce et achats</h3>
+        <p>Achats et commerces</p>
+      </div>
+      <div class="card category" onclick="openCategory('Transport et livraison')">
+        <div class="category-icon">🚚</div>
+        <h3>Transport</h3>
+        <p>Livraison et déplacement</p>
+      </div>
+      <div class="card category" onclick="openCategory('Informatique et numérique')">
+        <div class="category-icon">💻</div>
+        <h3>Numérique</h3>
+        <p>Informatique et technologie</p>
+      </div>
+      <div class="card category" onclick="openCategory('Éducation et formation')">
+        <div class="category-icon">📚</div>
+        <h3>Éducation</h3>
+        <p>Cours et formations</p>
+      </div>
+      <div class="card category" onclick="openCategory('Santé et bien-être')">
+        <div class="category-icon">🌿</div>
+        <h3>Bien-être</h3>
+        <p>Bien-être et accompagnement</p>
+      </div>
+      <div class="card category" onclick="openCategory('Maison et travaux')">
+        <div class="category-icon">🏠</div>
+        <h3>Maison et travaux</h3>
+        <p>Services à domicile</p>
+      </div>
+      <div class="card category" onclick="openCategory('Beauté et mode')">
+        <div class="category-icon">✨</div>
+        <h3>Beauté et mode</h3>
+        <p>Beauté et style</p>
+      </div>
+      <div class="card category" onclick="openCategory('Événementiel')">
+        <div class="category-icon">🎉</div>
+        <h3>Événementiel</h3>
+        <p>Organisation et événements</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Pourquoi choisir ZENDRIX ?</h2>
+    <div class="grid">
+      <div><h3>🌍 International</h3><p>Une plateforme pensée pour plusieurs pays.</p></div>
+      <div><h3>🤝 Mise en relation</h3><p>Clients et professionnels réunis.</p></div>
+      <div><h3>💼 Opportunités</h3><p>Développez votre activité et votre réseau.</p></div>
+    </div>
+    <button class="secondary" onclick="enterDemo()">Découvrir sans compte</button>
+  </div>
+
 </section>
 
+<!-- INSCRIPTION -->
 <section id="register" class="hidden">
- <div class="card">
-  <h2>Créer mon compte</h2>
-  <p id="roleText"></p>
-  <form id="registerForm">
-   <label>Nom et prénom</label><input id="regName" required>
-   <label>Adresse e-mail</label><input id="regEmail" type="email" required>
-   <label>Mot de passe (8 caractères minimum)</label><input id="regPassword" type="password" minlength="8" required>
-   <label>Pays</label>
-   <select id="regCountry"><option value="France">France</option><option value="Centrafrique">Centrafrique</option><option value="Cameroun">Cameroun</option></select>
-   <label>Langue</label>
-   <select id="regLanguage"><option>Français</option><option>English</option><option>Español</option></select>
-   <div id="professionalChoice" class="hidden">
-    <label>Type de professionnel</label>
-    <select id="regProfessionalType"><option>Indépendant</option><option>Entreprise</option></select>
-   </div>
-   <button type="submit">Créer mon compte</button>
-   <button type="button" class="secondary" onclick="goHome()">Retour</button>
-  </form>
-  <p class="small">Version de démonstration : aucun mot de passe n'est enregistré ni envoyé. La vraie authentification sécurisée sera ajoutée ultérieurement.</p>
- </div>
+  <div class="card">
+    <span class="tag">REJOIGNEZ ZENDRIX</span>
+    <h2>Créer mon compte</h2>
+    <p id="roleText"></p>
+
+    <form id="registerForm">
+      <label>Nom et prénom</label>
+      <input id="regName" required maxlength="80">
+
+      <label>Adresse e-mail</label>
+      <input id="regEmail" type="email" required>
+
+      <label>Pays</label>
+      <select id="regCountry">
+        <option>France</option>
+        <option>Centrafrique</option>
+        <option>Cameroun</option>
+      </select>
+
+      <label>Langue</label>
+      <select id="regLanguage">
+        <option>Français</option>
+        <option>English</option>
+        <option>Español</option>
+      </select>
+
+      <div id="professionalChoice" class="hidden">
+        <label>Type de professionnel</label>
+        <select id="regProfessionalType">
+          <option>Indépendant</option>
+          <option>Entreprise</option>
+        </select>
+      </div>
+
+      <button type="submit">Créer mon compte</button>
+      <button type="button" class="secondary" onclick="goHome()">Retour</button>
+    </form>
+
+    <p class="small">Version de démonstration : les données sont enregistrées uniquement dans ce navigateur.</p>
+  </div>
 </section>
 
+<!-- APPLICATION -->
 <section id="app" class="hidden">
- <div class="card">
-  <h2 id="welcome"></h2>
-  <p id="profileSummary"></p>
-  <nav>
-   <button onclick="showTab('dashboard')">Tableau de bord</button>
-   <button onclick="showTab('catalog')">Services</button>
-   <button id="publishTab" onclick="showTab('publish')">Publier un service</button>
-   <button id="requestsTab" onclick="showTab('requests')">Demandes reçues</button>
-   <button onclick="showTab('myservices')">Mes services</button>
-   <button onclick="showTab('profile')">Mon profil</button>
-  </nav>
- </div>
 
- <section id="dashboard" class="tab">
-  <div class="card"><h2>Mon tableau de bord</h2><p>Bienvenue dans ton espace ZENDRIX.</p>
-   <div class="grid">
-    <div class="card"><h3 id="serviceCount">0</h3><p>Services publiés</p></div>
-    <div class="card"><h3 id="requestCount">0</h3><p>Demandes reçues</p></div>
-    <div class="card"><h3 id="sentCount">0</h3><p>Demandes envoyées</p></div>
-   </div>
+  <div class="card">
+    <h2 id="welcome"></h2>
+    <p id="profileSummary"></p>
+
+    <nav>
+      <button onclick="showTab('dashboard',this)">Tableau de bord</button>
+      <button onclick="showTab('catalog',this)">Services</button>
+      <button id="publishTab" onclick="showTab('publish',this)">Publier</button>
+      <button id="requestsTab" onclick="showTab('requests',this)">Demandes reçues</button>
+      <button onclick="showTab('myservices',this)">Mes services</button>
+      <button onclick="showTab('profile',this)">Mon profil</button>
+    </nav>
   </div>
- </section>
 
- <section id="catalog" class="tab hidden">
-  <div class="card"><h2>Découvrir les services</h2>
-   <input id="searchService" placeholder="Rechercher un service..." oninput="renderCatalog()">
-   <select id="filterCategory" onchange="renderCatalog()">
-    <option value="">Toutes les catégories</option>
-    <option>Commerce et achats</option><option>Transport et livraison</option>
-    <option>Informatique et numérique</option><option>Éducation et formation</option>
-    <option>Santé et bien-être</option><option>Maison et travaux</option>
-    <option>Beauté et mode</option><option>Événementiel</option>
-    <option>Services professionnels</option><option>Autres services</option>
-   </select>
-  </div>
-  <div id="catalogList" class="grid"></div>
- </section>
+  <!-- TABLEAU DE BORD -->
+  <section id="dashboard" class="tab">
+    <div class="card">
+      <h2>Mon espace</h2>
+      <p>Retrouvez ici l'activité de votre compte.</p>
+      <div class="grid">
+        <div class="stat"><h3 id="serviceCount">0</h3><p>Services publiés</p></div>
+        <div class="stat"><h3 id="requestCount">0</h3><p>Demandes reçues</p></div>
+        <div class="stat"><h3 id="sentCount">0</h3><p>Demandes envoyées</p></div>
+      </div>
+    </div>
+  </section>
 
- <section id="publish" class="tab hidden">
-  <div class="card"><h2>Publier un service</h2>
-   <form id="serviceForm">
-    <label>Nom du service</label><input id="serviceName" required maxlength="80">
-    <label>Catégorie</label>
-    <select id="serviceCategory" required>
-     <option value="">Choisir une catégorie</option>
-     <option>Commerce et achats</option><option>Transport et livraison</option>
-     <option>Informatique et numérique</option><option>Éducation et formation</option>
-     <option>Santé et bien-être</option><option>Maison et travaux</option>
-     <option>Beauté et mode</option><option>Événementiel</option>
-     <option>Services professionnels</option><option>Autres services</option>
-    </select>
-    <label>Description</label><textarea id="serviceDescription" required maxlength="1000"></textarea>
-    <label>Prix</label><input id="servicePrice" type="number" min="0" step="0.01" required>
-    <label>Photo du service (facultatif)</label><input id="servicePhoto" type="file" accept="image/*">
-    <p class="small">Choisis une image de taille raisonnable pour ne pas saturer le stockage de démonstration.</p>
-    <button type="submit">Publier mon service</button>
-   </form>
-  </div>
- </section>
+  <!-- CATALOGUE -->
+  <section id="catalog" class="tab hidden">
+    <div class="card">
+      <h2>Découvrir les services</h2>
+      <input id="searchService" placeholder="Que recherchez-vous ?" oninput="renderCatalog()">
 
- <section id="myservices" class="tab hidden">
-  <div class="card"><h2>Mes services publiés</h2><p>Tu peux modifier ou supprimer tes annonces.</p></div>
-  <div id="myServicesList" class="grid"></div>
- </section>
+      <select id="filterCategory" onchange="renderCatalog()">
+        <option value="">Toutes les catégories</option>
+        <option>Commerce et achats</option>
+        <option>Transport et livraison</option>
+        <option>Informatique et numérique</option>
+        <option>Éducation et formation</option>
+        <option>Santé et bien-être</option>
+        <option>Maison et travaux</option>
+        <option>Beauté et mode</option>
+        <option>Événementiel</option>
+        <option>Services professionnels</option>
+        <option>Autres services</option>
+      </select>
+    </div>
+    <div id="catalogList" class="grid"></div>
+  </section>
 
- <section id="requests" class="tab hidden">
-  <div class="card"><h2>Demandes reçues</h2><p>Les demandes envoyées pour tes services apparaîtront ici.</p></div>
-  <div id="receivedRequests"></div>
- </section>
+  <!-- PUBLICATION -->
+  <section id="publish" class="tab hidden">
+    <div class="card">
+      <h2>Publier un service</h2>
+      <p>Présentez votre activité aux clients de ZENDRIX.</p>
 
- <section id="profile" class="tab hidden">
-  <div class="card"><h2>Mon profil</h2><div id="profileDetails"></div><button class="danger" onclick="logout()">Déconnexion</button></div>
- </section>
+      <form id="serviceForm">
+        <label>Nom du service</label>
+        <input id="serviceName" required maxlength="80">
+
+        <label>Catégorie</label>
+        <select id="serviceCategory" required>
+          <option value="">Choisir une catégorie</option>
+          <option>Commerce et achats</option>
+          <option>Transport et livraison</option>
+          <option>Informatique et numérique</option>
+          <option>Éducation et formation</option>
+          <option>Santé et bien-être</option>
+          <option>Maison et travaux</option>
+          <option>Beauté et mode</option>
+          <option>Événementiel</option>
+          <option>Services professionnels</option>
+          <option>Autres services</option>
+        </select>
+
+        <label>Description</label>
+        <textarea id="serviceDescription" required maxlength="1000"></textarea>
+
+        <label>Prix</label>
+        <input id="servicePrice" type="number" min="0" step="0.01" required>
+
+        <label>Photo (facultative)</label>
+        <input id="servicePhoto" type="file" accept="image/*">
+
+        <p class="small">Image de moins de 500 Ko recommandée.</p>
+
+        <button type="submit">Publier mon service</button>
+        <button type="button" class="secondary" onclick="resetServiceForm()">Annuler</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- MES SERVICES -->
+  <section id="myservices" class="tab hidden">
+    <div class="card">
+      <h2>Mes services</h2>
+      <p>Gérez vos annonces publiées.</p>
+    </div>
+    <div id="myServicesList" class="grid"></div>
+  </section>
+
+  <!-- DEMANDES -->
+  <section id="requests" class="tab hidden">
+    <div class="card">
+      <h2>Demandes reçues</h2>
+      <p>Les clients intéressés par vos services apparaîtront ici.</p>
+    </div>
+    <div id="receivedRequests"></div>
+  </section>
+
+  <!-- PROFIL -->
+  <section id="profile" class="tab hidden">
+    <div class="card">
+      <h2>Mon profil</h2>
+      <div id="profileDetails"></div>
+      <button class="danger" onclick="logout()">Déconnexion</button>
+    </div>
+  </section>
+
 </section>
 </main>
-<footer>ZENDRIX © 2026 — Version de démonstration</footer>
+
+<footer>
+  <strong>ZENDRIX</strong> © 2026 — Tous les services, un seul espace.
+</footer>
+
 <div id="notice"></div>
 
 <script>
 const KEY_PROFILE="zendrixProfile";
 const KEY_SERVICES="zendrixServices";
 const KEY_REQUESTS="zendrixRequests";
+
 let currentUser=null;
 let editingService=null;
 let visitorMode=false;
 
-function read(key){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}}
-function save(key,data){localStorage.setItem(key,JSON.stringify(data))}
-function services(){return read(KEY_SERVICES)}
-function requests(){return read(KEY_REQUESTS)}
-function currency(country){return country==="France"?"€":"FCFA"}
-function money(value,country){return Number(value).toLocaleString("fr-FR")+" "+currency(country)}
-function notice(message){
- const n=document.getElementById("notice");n.textContent=message;n.style.display="block";
- setTimeout(()=>n.style.display="none",2600);
+function read(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key)||"[]");
+  } catch(e) {
+    return [];
+  }
 }
-function hideAll(){
- ["home","register","app"].forEach(id=>document.getElementById(id).classList.add("hidden"));
+
+function save(key,data) {
+  localStorage.setItem(key,JSON.stringify(data));
 }
-function goHome(){hideAll();document.getElementById("home").classList.remove("hidden")}
-function showRegister(role){
- hideAll();document.getElementById("register").classList.remove("hidden");
- document.getElementById("roleText").textContent="Type de compte : "+role;
- document.getElementById("professionalChoice").classList.toggle("hidden",role!=="Professionnel");
- document.getElementById("registerForm").dataset.role=role;
+
+function services() {return read(KEY_SERVICES)}
+function requests() {return read(KEY_REQUESTS)}
+
+function currency(country) {
+  return country==="France"?"€":"FCFA";
 }
-document.getElementById("registerForm").addEventListener("submit",e=>{
- e.preventDefault();
- const role=e.target.dataset.role;
- currentUser={
-  id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),
-  name:document.getElementById("regName").value.trim(),
-  email:document.getElementById("regEmail").value.trim().toLowerCase(),
-  country:document.getElementById("regCountry").value,
-  language:document.getElementById("regLanguage").value,
-  role,
-  professionalType:role==="Professionnel"?document.getElementById("regProfessionalType").value:""
- };
- localStorage.setItem(KEY_PROFILE,JSON.stringify(currentUser));
- enterApp();
-});
-function enterDemo(){
- currentUser={id:"visiteur",name:"Visiteur",email:"",country:"France",language:"Français",role:"Particulier"};
- visitorMode=true;enterApp();
+
+function money(value,country) {
+  return Number(value).toLocaleString("fr-FR")+" "+currency(country);
 }
-function enterApp(){
- visitorMode=visitorMode||false;
- hideAll();document.getElementById("app").classList.remove("hidden");
- document.getElementById("welcome").textContent="Bonjour "+currentUser.name+" !";
- document.getElementById("profileSummary").textContent=currentUser.role+" • "+currentUser.country;
- const professional=currentUser.role==="Professionnel";
- document.getElementById("publishTab").classList.toggle("hidden",!professional);
- document.getElementById("requestsTab").classList.toggle("hidden",!professional);
- showTab("dashboard");updateDashboard();
+
+function notice(message) {
+  const n=document.getElementById("notice");
+  n.textContent=message;
+  n.style.display="block";
+  setTimeout(()=>n.style.display="none",2800);
 }
-function showTab(tab){
- document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));
- document.getElementById(tab).classList.remove("hidden");
- if(tab==="catalog")renderCatalog();
- if(tab==="myservices")renderMyServices();
- if(tab==="requests")renderRequests();
- if(tab==="profile")renderProfile();
- if(tab==="dashboard")updateDashboard();
-}
-function updateDashboard(){
- const own=services().filter(s=>s.ownerId===currentUser.id);
- document.getElementById("serviceCount").textContent=own.length;
- document.getElementById("requestCount").textContent=requests().filter(r=>own.some(s=>s.id===r.serviceId)).length;
- document.getElementById("sentCount").textContent=requests().filter(r=>r.clientId===currentUser.id).length;
-}
-function escapeHTML(value){
- return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function serviceCard(s,owner=false){
- const image=s.photo||"";
- return `<article class="card">
- ${image?`<img class="service-image" src="${image}" alt="Photo du service">`:`<div class="service-image" style="display:grid;place-items:center">Aucune photo</div>`}
- <p><span class="tag">${escapeHTML(s.category)}</span></p>
- <h3>${escapeHTML(s.name)}</h3><p>${escapeHTML(s.description)}</p>
- <p class="price">${money(s.price,s.country)}</p>
- <p class="small">Proposé par ${escapeHTML(s.ownerName)} • ${escapeHTML(s.country)}</p>
- ${owner?`<button onclick="editService('${s.id}')">Modifier</button><button class="danger" onclick="deleteService('${s.id}')">Supprimer</button>`:`<button onclick="sendRequest('${s.id}')">Demander ce service</button>`}
- </article>`;
-}
-function renderCatalog(){
- const q=document.getElementById("searchService").value.toLowerCase();
- const cat=document.getElementById("filterCategory").value;
- const list=services().filter(s=>(s.name+" "+s.description).toLowerCase().includes(q)&&(!cat||s.category===cat));
- document.getElementById("catalogList").innerHTML=list.length?list.map(s=>serviceCard(s)).join(""):"<div class='card'>Aucun service trouvé pour le moment.</div>";
-}
-document.getElementById("serviceForm").addEventListener("submit",async e=>{
- e.preventDefault();
- if(!currentUser||currentUser.role!=="Professionnel"){notice("Espace professionnel nécessaire.");return}
- const file=document.getElementById("servicePhoto").files[0];
- let photo="";
- if(file){
-  if(!file.type.startsWith("image/")){notice("Choisis un fichier image.");return}
-  if(file.size>700000){notice("Photo trop lourde : choisis une image de moins de 700 Ko.");return}
-  photo=await new Promise((resolve,reject)=>{
-   const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file);
+
+function hideAll() {
+  ["home","register","app"].forEach(id=>{
+    document.getElementById(id).classList.add("hidden");
   });
- }
- const all=services();
- const data={
-  id:editingService||("service-"+Date.now()),
-  ownerId:currentUser.id,ownerName:currentUser.name,country:currentUser.country,
-  name:document.getElementById("serviceName").value.trim(),
-  category:document.getElementById("serviceCategory").value,
-  description:document.getElementById("serviceDescription").value.trim(),
-  price:Number(document.getElementById("servicePrice").value),
-  photo:photo||(all.find(s=>s.id===editingService)?.photo||"")
- };
- const index=all.findIndex(s=>s.id===editingService);
- if(index>=0)all[index]=data;else all.unshift(data);
- try{save(KEY_SERVICES,all)}catch(err){notice("Stockage plein : réduis la taille de la photo.");return}
- editingService=null;e.target.reset();notice("Service enregistré !");
- showTab("myservices");
+}
+
+function goHome() {
+  hideAll();
+  document.getElementById("home").classList.remove("hidden");
+}
+
+function showRegister(role) {
+  hideAll();
+  document.getElementById("register").classList.remove("hidden");
+  document.getElementById("roleText").textContent="Type de compte : "+role;
+  document.getElementById("professionalChoice").classList.toggle("hidden",role!=="Professionnel");
+  document.getElementById("registerForm").dataset.role=role;
+}
+
+document.getElementById("registerForm").addEventListener("submit",e=>{
+  e.preventDefault();
+
+  const role=e.target.dataset.role;
+
+  currentUser={
+    id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),
+    name:document.getElementById("regName").value.trim(),
+    email:document.getElementById("regEmail").value.trim().toLowerCase(),
+    country:document.getElementById("regCountry").value,
+    language:document.getElementById("regLanguage").value,
+    role,
+    professionalType:role==="Professionnel"?document.getElementById("regProfessionalType").value:""
+  };
+
+  visitorMode=false;
+  localStorage.setItem(KEY_PROFILE,JSON.stringify(currentUser));
+  enterApp();
 });
-function renderMyServices(){
- const own=services().filter(s=>s.ownerId===currentUser.id);
- document.getElementById("myServicesList").innerHTML=own.length?own.map(s=>serviceCard(s,true)).join(""):"<div class='card'>Tu n'as pas encore publié de service.</div>";
+
+function enterDemo() {
+  currentUser={
+    id:"visiteur",
+    name:"Visiteur",
+    email:"",
+    country:"France",
+    language:"Français",
+    role:"Particulier"
+  };
+
+  visitorMode=true;
+  enterApp();
 }
-function editService(id){
- const s=services().find(x=>x.id===id&&x.ownerId===currentUser.id);if(!s)return;
- editingService=id;
- document.getElementById("serviceName").value=s.name;
- document.getElementById("serviceCategory").value=s.category;
- document.getElementById("serviceDescription").value=s.description;
- document.getElementById("servicePrice").value=s.price;
- document.getElementById("servicePhoto").value="";
- showTab("publish");notice("Modifie les informations puis enregistre.");
+
+function enterApp() {
+  hideAll();
+  document.getElementById("app").classList.remove("hidden");
+
+  document.getElementById("welcome").textContent="Bienvenue, "+currentUser.name+" !";
+  document.getElementById("profileSummary").textContent=currentUser.role+" • "+currentUser.country;
+
+  const professional=currentUser.role==="Professionnel";
+
+  document.getElementById("publishTab").classList.toggle("hidden",!professional);
+  document.getElementById("requestsTab").classList.toggle("hidden",!professional);
+
+  showTab("dashboard");
 }
-function deleteService(id){
- if(!confirm("Supprimer ce service ?"))return;
- save(KEY_SERVICES,services().filter(s=>!(s.id===id&&s.ownerId===currentUser.id)));
- renderMyServices();updateDashboard();notice("Service supprimé.");
+
+function showTab(tab,button) {
+  document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));
+
+  document.getElementById(tab).classList.remove("hidden");
+
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+
+  if(button)button.classList.add("active");
+
+  if(tab==="catalog")renderCatalog();
+  if(tab==="myservices")renderMyServices();
+  if(tab==="requests")renderRequests();
+  if(tab==="profile")renderProfile();
+  if(tab==="dashboard")updateDashboard();
 }
-function sendRequest(id){
- if(!currentUser||visitorMode){notice("Crée un compte pour envoyer une demande.");return}
- if(currentUser.role!=="Particulier"){notice("Cette action est réservée aux particuliers.");return}
- const s=services().find(x=>x.id===id);if(!s)return;
- const message=prompt("Présente brièvement ta demande :");
- if(message===null)return;
- const all=requests();
- all.unshift({id:"request-"+Date.now(),serviceId:id,clientId:currentUser.id,clientName:currentUser.name,clientEmail:currentUser.email,message,status:"Nouvelle",date:new Date().toLocaleDateString("fr-FR")});
- save(KEY_REQUESTS,all);notice("Demande enregistrée !");
+
+function openCategory(category) {
+  if(!currentUser) {
+    showRegister("Particulier");
+    notice("Crée un compte pour découvrir les services.");
+    return;
+  }
+
+  showTab("catalog");
+  document.getElementById("filterCategory").value=category;
+  renderCatalog();
 }
-function renderRequests(){
- const own=services().filter(s=>s.ownerId===currentUser.id);
- const ids=own.map(s=>s.id);
- const received=requests().filter(r=>ids.includes(r.serviceId));
- document.getElementById("receivedRequests").innerHTML=received.length?received.map(r=>{
-  const s=own.find(x=>x.id===r.serviceId);
-  return `<div class="card"><h3>${escapeHTML(s?.name||"Service")}</h3><p>Client : ${escapeHTML(r.clientName)}</p><p>${escapeHTML(r.message)}</p><p class="small">${escapeHTML(r.date)} • ${escapeHTML(r.status)}</p></div>`;
- }).join(""):"<div class='card'>Tu n'as pas encore reçu de demande.</div>";
+
+function updateDashboard() {
+  const own=services().filter(s=>s.ownerId===currentUser.id);
+
+  document.getElementById("serviceCount").textContent=own.length;
+
+  document.getElementById("requestCount").textContent=
+    requests().filter(r=>own.some(s=>s.id===r.serviceId)).length;
+
+  document.getElementById("sentCount").textContent=
+    requests().filter(r=>r.clientId===currentUser.id).length;
 }
-function renderProfile(){
- document.getElementById("profileDetails").innerHTML=`<p><b>Nom :</b> ${escapeHTML(currentUser.name)}</p><p><b>E-mail :</b> ${escapeHTML(currentUser.email||"Non renseigné")}</p><p><b>Type :</b> ${escapeHTML(currentUser.role)}</p><p><b>Pays :</b> ${escapeHTML(currentUser.country)}</p><p><b>Langue :</b> ${escapeHTML(currentUser.language)}</p>`;
+
+function escapeHTML(value) {
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
 }
-function logout(){currentUser=null;visitorMode=false;goHome();notice("Déconnexion effectuée.");}
+
+function serviceCard(s,owner=false) {
+  return `
+  <article class="card">
+    ${s.photo
+      ?`<img class="service-image" src="${s.photo}" alt="Photo du service">`
+      :`<div class="service-image" style="display:grid;place-items:center">📦</div>`}
+
+    <p><span class="tag">${escapeHTML(s.category)}</span></p>
+    <h3>${escapeHTML(s.name)}</h3>
+    <p>${escapeHTML(s.description)}</p>
+    <p class="price">${money(s.price,s.country)}</p>
+    <p class="small">Proposé par ${escapeHTML(s.ownerName)} • ${escapeHTML(s.country)}</p>
+
+    ${owner
+      ?`<button onclick="editService('${s.id}')">Modifier</button>
+        <button class="danger" onclick="deleteService('${s.id}')">Supprimer</button>`
+      :`<button onclick="sendRequest('${s.id}')">Demander ce service</button>`}
+  </article>`;
+}
+
+function renderCatalog() {
+  const q=document.getElementById("searchService").value.toLowerCase();
+  const cat=document.getElementById("filterCategory").value;
+
+  const list=services().filter(s=>
+    (s.name+" "+s.description).toLowerCase().includes(q)
+    &&(!cat||s.category===cat)
+  );
+
+  document.getElementById("catalogList").innerHTML=
+    list.length
+    ?list.map(s=>serviceCard(s)).join("")
+    :'<div class="card empty">Aucun service trouvé pour le moment.</div>';
+}
+
+document.getElementById("serviceForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+
+  if(!currentUser||currentUser.role!=="Professionnel") {
+    notice("Espace professionnel nécessaire.");
+    return;
+  }
+
+  const file=document.getElementById("servicePhoto").files[0];
+  let photo="";
+
+  if(file) {
+    if(!file.type.startsWith("image/")) {
+      notice("Choisis un fichier image.");
+      return;
+    }
+
+    if(file.size>500000) {
+      notice("Image trop lourde : maximum 500 Ko.");
+      return;
+    }
+
+    photo=await new Promise((resolve,reject)=>{
+      const reader=new FileReader();
+      reader.onload=()=>resolve(reader.result);
+      reader.onerror=reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  const all=services();
+
+  const previous=all.find(s=>s.id===editingService);
+
+  const data={
+    id:editingService||("service-"+Date.now()),
+    ownerId:currentUser.id,
+    ownerName:currentUser.name,
+    country:currentUser.country,
+    name:document.getElementById("serviceName").value.trim(),
+    category:document.getElementById("serviceCategory").value,
+    description:document.getElementById("serviceDescription").value.trim(),
+    price:Number(document.getElementById("servicePrice").value),
+    photo:photo||(previous?.photo||"")
+  };
+
+  const index=all.findIndex(s=>s.id===editingService);
+
+  if(index>=0)all[index]=data;
+  else all.unshift(data);
+
+  try {
+    save(KEY_SERVICES,all);
+  } catch(err) {
+    notice("Stockage plein. Réduis la taille de la photo.");
+    return;
+  }
+
+  editingService=null;
+  e.target.reset();
+  notice("Service enregistré !");
+  showTab("myservices");
+});
+
+function resetServiceForm() {
+  editingService=null;
+  document.getElementById("serviceForm").reset();
+  notice("Formulaire réinitialisé.");
+}
+
+function renderMyServices() {
+  const own=services().filter(s=>s.ownerId===currentUser.id);
+
+  document.getElementById("myServicesList").innerHTML=
+    own.length
+    ?own.map(s=>serviceCard(s,true)).join("")
+    :'<div class="card empty">Tu n’as pas encore publié de service.</div>';
+}
+
+function editService(id) {
+  const s=services().find(x=>x.id===id&&x.ownerId===currentUser.id);
+  if(!s)return;
+
+  editingService=id;
+
+  document.getElementById("serviceName").value=s.name;
+  document.getElementById("serviceCategory").value=s.category;
+  document.getElementById("serviceDescription").value=s.description;
+  document.getElementById("servicePrice").value=s.price;
+  document.getElementById("servicePhoto").value="";
+
+  showTab("publish");
+  notice("Modifie les informations puis enregistre.");
+}
+
+function deleteService(id) {
+  if(!confirm("Supprimer ce service ?"))return;
+
+  save(KEY_SERVICES,services().filter(s=>
+    !(s.id===id&&s.ownerId===currentUser.id)
+  ));
+
+  renderMyServices();
+  updateDashboard();
+  notice("Service supprimé.");
+}
+
+function sendRequest(id) {
+  if(!currentUser||visitorMode) {
+    notice("Crée un compte pour envoyer une demande.");
+    return;
+  }
+
+  if(currentUser.role!=="Particulier") {
+    notice("Cette action est réservée aux particuliers.");
+    return;
+  }
+
+  const s=services().find(x=>x.id===id);
+  if(!s)return;
+
+  const message=prompt("Présente brièvement ta demande :");
+  if(message===null||!message.trim())return;
+
+  const all=requests();
+
+  all.unshift({
+    id:"request-"+Date.now(),
+    serviceId:id,
+    clientId:currentUser.id,
+    clientName:currentUser.name,
+    clientEmail:currentUser.email,
+    message:message.trim(),
+    status:"Nouvelle",
+    date:new Date().toLocaleDateString("fr-FR")
+  });
+
+  save(KEY_REQUESTS,all);
+  updateDashboard();
+  notice("Demande enregistrée !");
+}
+
+function renderRequests() {
+  const own=services().filter(s=>s.ownerId===currentUser.id);
+  const ids=own.map(s=>s.id);
+
+  const received=requests().filter(r=>ids.includes(r.serviceId));
+
+  document.getElementById("receivedRequests").innerHTML=
+    received.length
+    ?received.map(r=>{
+      const s=own.find(x=>x.id===r.serviceId);
+
+      return `
+      <div class="card">
+        <h3>${escapeHTML(s?.name||"Service")}</h3>
+        <p>Client : ${escapeHTML(r.clientName)}</p>
+        <p>${escapeHTML(r.message)}</p>
+        <p class="small">${escapeHTML(r.date)} • ${escapeHTML(r.status)}</p>
+      </div>`;
+    }).join("")
+    :'<div class="card empty">Tu n’as pas encore reçu de demande.</div>';
+}
+
+function renderProfile() {
+  document.getElementById("profileDetails").innerHTML=`
+    <p><b>Nom :</b> ${escapeHTML(currentUser.name)}</p>
+    <p><b>E-mail :</b> ${escapeHTML(currentUser.email||"Non renseigné")}</p>
+    <p><b>Type :</b> ${escapeHTML(currentUser.role)}</p>
+    <p><b>Pays :</b> ${escapeHTML(currentUser.country)}</p>
+    <p><b>Langue :</b> ${escapeHTML(currentUser.language)}</p>`;
+}
+
+function logout() {
+  currentUser=null;
+  visitorMode=false;
+  goHome();
+  notice("Déconnexion effectuée.");
+}
+
 const savedProfile=localStorage.getItem(KEY_PROFILE);
-if(savedProfile){try{currentUser=JSON.parse(savedProfile);enterApp()}catch(e){goHome()}}else{goHome()}
+
+if(savedProfile) {
+  try {
+    currentUser=JSON.parse(savedProfile);
+    visitorMode=false;
+    enterApp();
+  } catch(e) {
+    goHome();
+  }
+} else {
+  goHome();
+}
 </script>
+
 </body>
 </html>
+
+   
