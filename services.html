@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZENDRIX - Nos services</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f8ff;
+      color: #172b4d;
+    }
+
+    header {
+      background: #ffffff;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 12px #dce5f2;
+    }
+
+    .logo {
+      color: #1769e0;
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    header a {
+      color: #1769e0;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1769e0, #65a5ff);
+      color: white;
+      text-align: center;
+      padding: 65px 20px;
+    }
+
+    .hero h1 {
+      font-size: 34px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .container {
+      padding: 35px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .container h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #1769e0;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .service {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px #dce5f2;
+      text-align: center;
+    }
+
+    .service .icon {
+      font-size: 38px;
+      margin-bottom: 15px;
+    }
+
+    .service h3 {
+      margin-bottom: 12px;
+      color: #1769e0;
+    }
+
+    .service p {
+      color: #65748b;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .service button {
+      margin-top: 18px;
+      background: #1769e0;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .contact {
+      background: #e5efff;
+      padding: 35px 20px;
+      text-align: center;
+      margin-top: 35px;
+    }
+
+    .contact h2 {
+      color: #1769e0;
+      margin-bottom: 12px;
+    }
+
+    footer {
+      background: #102b50;
+      color: white;
+      text-align: center;
+      padding: 22px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">ZENDRIX</div>
+    <a href="index.html">Accueil</a>
+  </header>
+
+  <section class="hero">
+    <h1>Découvrez nos services</h1>
+    <p>
+      ZENDRIX vous accompagne au quotidien.
+      Découvrez une plateforme pensée pour simplifier votre vie.
+    </p>
+  </section>
+
+  <main class="container">
+    <h2>Nos domaines de services</h2>
+
+    <div class="services">
+
+      <div class="service">
+        <div class="icon">🚗</div>
+        <h3>Transport</h3>
+        <p>Découvrez des solutions pour faciliter vos déplacements.</p>
+        <button onclick="choisir('Transport')">Découvrir</button>
+      </div>
+
+      <div class="service">
+        <div class="icon">🏠</div>
+        <h3>Maison</h3>
+        <p>Trouvez des services pour votre maison et votre quotidien.</p>
+        <button onclick="choisir('Maison')">Découvrir</button>
+      </div>
+
+      <div class="service">
+        <div class="icon">💻</div>
+        <h3>Informatique</h3>
+        <p>Des solutions numériques et une assistance informatique.</p>
+        <button onclick="choisir('Informatique')">Découvrir</button>
+      </div>
+
+      <div class="service">
+        <div class="icon">🛒</div>
+        <h3>Livraison</h3>
+        <p>Des solutions pour vos achats et vos livraisons.</p>
+        <button onclick="choisir('Livraison')">Découvrir</button>
+      </div>
+
+      <div class="service">
+        <div class="icon">🎓</div>
+        <h3>Formation</h3>
+        <p>Développez vos connaissances et vos compétences.</p>
+        <button onclick="choisir('Formation')">Découvrir</button>
+      </div>
+
+      <div class="service">
+        <div class="icon">❤️</div>
+        <h3>Bien-être</h3>
+        <p>Découvrez des services dédiés au bien-être.</p>
+        <button onclick="choisir('Bien-être')">Découvrir</button>
+      </div>
+
+    </div>
+  </main>
+
+  <section class="contact">
+    <h2>Bienvenue chez ZENDRIX</h2>
+    <p>Une plateforme, plusieurs solutions.</p>
+  </section>
+
+  <footer>
+    © 2026 ZENDRIX - Tous droits réservés
+  </footer>
+
+  <script>
+    function choisir(service) {
+      alert("Vous avez choisi le service : " + service);
+    }
+  </script>
+
+</body>
+  </html>
