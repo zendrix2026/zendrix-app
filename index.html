@@ -4,215 +4,217 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZENDRIX — Tous vos services</title>
+<title>ZENDRIX - Plateforme multiservices</title>
 <style>
-:root {
-  --bg:#0b1020;
-  --panel:#151e33;
-  --text:#f5f7ff;
-  --muted:#aab5ca;
-  --accent:#8b7cff;
-  --green:#36d6a0;
+:root{
+--bg:#0b1020;--panel:#151e33;--text:#f5f7ff;
+--muted:#aab5ca;--accent:#8b7cff;--green:#36d6a0;
+--border:#303c57;
 }
-* {box-sizing:border-box;margin:0;padding:0}
-body {
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{
+padding:19px 6%;background:#10182b;border-bottom:1px solid var(--border);
+display:flex;justify-content:space-between;align-items:center;gap:15px;
+flex-wrap:wrap;position:sticky;top:0;z-index:10;
 }
-header {
-  padding:20px 7%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  background:#10182b;
-  border-bottom:1px solid #303c57;
+.logo{font-size:27px;font-weight:900;color:#a99cff;letter-spacing:2px}
+nav{display:flex;gap:17px;align-items:center;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:13px}
+button{cursor:pointer;font-weight:bold}
+.btn{
+border:0;background:var(--accent);color:white;
+padding:12px 18px;border-radius:9px;
 }
-.logo {font-size:27px;font-weight:900;color:#a99cff;letter-spacing:2px}
-nav {display:flex;gap:25px;align-items:center}
-nav a {color:var(--muted);text-decoration:none;font-size:14px}
-nav a:hover {color:white}
-.btn {
-  padding:12px 19px;
-  border-radius:9px;
-  border:0;
-  background:var(--accent);
-  color:white;
-  font-weight:bold;
-  cursor:pointer;
+.hero{
+padding:85px 6%;text-align:center;
+background:radial-gradient(ellipse at top,#30245c,#0b1020 70%);
 }
-.hero {
-  padding:90px 7%;
-  text-align:center;
-  background:radial-gradient(ellipse at top,#292052,#0b1020 70%);
+.tag{
+display:inline-block;padding:8px 14px;border:1px solid #6255a9;
+border-radius:30px;color:#c4baff;font-size:12px;margin-bottom:22px;
 }
-.hero h1 {font-size:clamp(35px,6vw,65px);margin-bottom:20px}
-.hero h1 span {color:var(--accent)}
-.hero p {color:var(--muted);font-size:18px;line-height:1.6}
-.search {
-  max-width:650px;
-  margin:35px auto 0;
-  display:flex;
-  gap:10px;
-  background:white;
-  padding:8px;
-  border-radius:12px;
+.hero h1{font-size:clamp(36px,7vw,65px);line-height:1.12;margin-bottom:20px}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);font-size:17px;line-height:1.7;max-width:650px;margin:auto}
+.search{
+max-width:650px;margin:32px auto 0;background:white;
+padding:7px;border-radius:12px;display:flex;gap:8px;
 }
-.search input {
-  flex:1;min-width:0;border:0;outline:0;padding:12px;
-  font-size:15px;color:#172033;
+.search input{flex:1;min-width:0;border:0;outline:0;padding:12px;color:#111;font-size:15px}
+.section{padding:60px 6%}
+.section h2{font-size:29px;margin-bottom:12px}
+.subtitle{color:var(--muted);margin-bottom:28px;line-height:1.6}
+.categories{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:15px;
 }
-.search button {white-space:nowrap}
-.section {padding:65px 7%}
-.section h2 {font-size:29px;margin-bottom:12px}
-.subtitle {color:var(--muted);margin-bottom:30px}
-.categories {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-  gap:17px;
+.category{
+background:var(--panel);border:1px solid var(--border);
+border-radius:15px;padding:22px 10px;color:white;
+transition:.2s;width:100%;
 }
-.category {
-  background:var(--panel);
-  border:1px solid #303c57;
-  border-radius:15px;
-  padding:25px 12px;
-  text-align:center;
-  transition:.2s;
+.category:hover,.category.active{
+border-color:var(--accent);background:#292052;transform:translateY(-3px);
 }
-.category:hover {
-  transform:translateY(-5px);
-  border-color:var(--accent);
+.category .emoji{font-size:32px;margin-bottom:12px}
+.category h3{font-size:14px}
+.features{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;
 }
-.category .emoji {font-size:35px;margin-bottom:12px}
-.category h3 {font-size:15px}
-.features {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:20px;
+.service-card,.feature{
+background:var(--panel);border:1px solid var(--border);
+border-radius:15px;padding:23px;transition:.2s;
 }
-.feature {
-  background:var(--panel);
-  padding:25px;
-  border-radius:15px;
-  border:1px solid #303c57;
+.service-card:hover,.feature:hover{border-color:var(--accent);transform:translateY(-3px)}
+.service-card .emoji,.feature .emoji{font-size:32px}
+.service-card h3,.feature h3{margin:13px 0}
+.service-card p,.feature p{color:var(--muted);font-size:14px;line-height:1.6}
+.service-price{color:var(--green);font-weight:bold;font-size:18px;margin:16px 0}
+.service-card button{width:100%;padding:12px;background:var(--accent);color:white;border:0;border-radius:9px}
+.empty{color:var(--muted);padding:20px}
+.cta{
+margin:10px 6% 60px;padding:45px 20px;text-align:center;
+background:linear-gradient(120deg,#292052,#172a42);border-radius:20px;
 }
-.feature .emoji {font-size:30px}
-.feature h3 {margin:15px 0 9px}
-.feature p {color:var(--muted);line-height:1.6;font-size:14px}
-.cta {
-  margin:20px 7% 65px;
-  padding:45px 20px;
-  text-align:center;
-  background:linear-gradient(120deg,#292052,#172a42);
-  border-radius:20px;
-}
-.cta h2 {font-size:30px;margin-bottom:15px}
-.cta p {color:var(--muted);margin-bottom:22px}
-footer {
-  padding:30px 7%;
-  text-align:center;
-  color:var(--muted);
-  border-top:1px solid #303c57;
-}
-@media(max-width:650px) {
-  header {padding:17px 5%;flex-wrap:wrap;gap:15px}
-  nav {gap:13px;flex-wrap:wrap}
-  nav a {font-size:12px}
-  .hero {padding:65px 5%}
-  .search {flex-wrap:wrap}
-  .search input {width:100%;flex:auto}
-  .section {padding:45px 5%}
+.cta h2{font-size:27px;margin-bottom:14px}
+.cta p{color:var(--muted);margin-bottom:22px;line-height:1.6}
+footer{padding:30px 6%;text-align:center;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+@media(max-width:600px){
+header{justify-content:center}
+nav{justify-content:center}
+.hero{padding:65px 5%}
+.section{padding:45px 5%}
+.search{flex-wrap:wrap}
+.search input{width:100%;flex:auto}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">ZENDRIX</div>
-  <nav>
-    <a href="#accueil">Accueil</a>
-    <a href="#categories">Catégories</a>
-    <a href="#services">Services</a>
-    <button class="btn" onclick="alert('Espace connexion bientôt disponible !')">Connexion</button>
-  </nav>
+<div class="logo">ZENDRIX</div>
+<nav>
+<a href="#accueil">Accueil</a>
+<a href="#categories">Catégories</a>
+<a href="#services">Services</a>
+<button class="btn" onclick="alert('Espace connexion bientôt disponible !')">Connexion</button>
+</nav>
 </header>
 
 <section class="hero" id="accueil">
-  <h1>Tous vos services,<br><span>au même endroit.</span></h1>
-  <p>Découvrez des professionnels, trouvez les services dont vous avez besoin et simplifiez votre quotidien avec ZENDRIX.</p>
-  <div class="search">
-    <input id="searchInput" type="text" placeholder="Quel service recherchez-vous ?">
-    <button class="btn" onclick="searchServices()">Rechercher</button>
-  </div>
+<div class="tag">✦ BIENVENUE DANS L'UNIVERS ZENDRIX</div>
+<h1>Tous vos services,<br><span>au même endroit.</span></h1>
+<p>Découvrez des professionnels, trouvez les prestations dont vous avez besoin et simplifiez votre quotidien avec ZENDRIX.</p>
+<div class="search">
+<input id="searchInput" type="search" placeholder="Ex : plomberie, coiffure, ménage...">
+<button class="btn" onclick="searchServices()">Rechercher</button>
+</div>
 </section>
 
 <section class="section" id="categories">
-  <h2>Explorez nos catégories</h2>
-  <p class="subtitle">Trouvez rapidement le service qui vous correspond.</p>
-  <div class="categories">
-    <div class="category"><div class="emoji">🔧</div><h3>Plomberie</h3></div>
-    <div class="category"><div class="emoji">⚡</div><h3>Électricité</h3></div>
-    <div class="category"><div class="emoji">💇</div><h3>Beauté</h3></div>
-    <div class="category"><div class="emoji">💻</div><h3>Informatique</h3></div>
-    <div class="category"><div class="emoji">🧹</div><h3>Ménage</h3></div>
-    <div class="category"><div class="emoji">🚚</div><h3>Livraison</h3></div>
-    <div class="category"><div class="emoji">🚗</div><h3>Transport</h3></div>
-    <div class="category"><div class="emoji">🛠️</div><h3>Réparation</h3></div>
-  </div>
+<h2>Explorez nos catégories</h2>
+<p class="subtitle">Choisissez une catégorie pour découvrir les prestations disponibles.</p>
+<div class="categories">
+<button class="category active" onclick="filterCategory('Tous',this)"><div class="emoji">🌐</div><h3>Tous</h3></button>
+<button class="category" onclick="filterCategory('Plomberie',this)"><div class="emoji">🔧</div><h3>Plomberie</h3></button>
+<button class="category" onclick="filterCategory('Électricité',this)"><div class="emoji">⚡</div><h3>Électricité</h3></button>
+<button class="category" onclick="filterCategory('Beauté',this)"><div class="emoji">💇</div><h3>Beauté</h3></button>
+<button class="category" onclick="filterCategory('Informatique',this)"><div class="emoji">💻</div><h3>Informatique</h3></button>
+<button class="category" onclick="filterCategory('Ménage',this)"><div class="emoji">🧹</div><h3>Ménage</h3></button>
+<button class="category" onclick="filterCategory('Livraison',this)"><div class="emoji">🚚</div><h3>Livraison</h3></button>
+<button class="category" onclick="filterCategory('Transport',this)"><div class="emoji">🚗</div><h3>Transport</h3></button>
+<button class="category" onclick="filterCategory('Réparation',this)"><div class="emoji">🛠️</div><h3>Réparation</h3></button>
+<button class="category" onclick="filterCategory('Jardinage',this)"><div class="emoji">🌱</div><h3>Jardinage</h3></button>
+<button class="category" onclick="filterCategory('Cours',this)"><div class="emoji">📚</div><h3>Cours</h3></button>
+<button class="category" onclick="filterCategory('Photographie',this)"><div class="emoji">📸</div><h3>Photographie</h3></button>
+</div>
 </section>
 
 <section class="section" id="services">
-  <h2>Pourquoi choisir ZENDRIX ?</h2>
-  <p class="subtitle">Une plateforme pensée pour vous simplifier la vie.</p>
-  <div class="features">
-    <div class="feature">
-      <div class="emoji">🔎</div>
-      <h3>Recherche facile</h3>
-      <p>Retrouvez les services dont vous avez besoin en quelques instants.</p>
-    </div>
-    <div class="feature">
-      <div class="emoji">🤝</div>
-      <h3>Mise en relation</h3>
-      <p>Découvrez des prestataires et contactez les professionnels.</p>
-    </div>
-    <div class="feature">
-      <div class="emoji">🌍</div>
-      <h3>Un large choix</h3>
-      <p>Plusieurs catégories de services réunies sur une seule plateforme.</p>
-    </div>
-  </div>
+<h2>Nos services</h2>
+<p class="subtitle" id="serviceSubtitle">Découvrez toutes nos prestations.</p>
+<div class="features" id="serviceList"></div>
+</section>
+
+<section class="section" id="avantages">
+<h2>Pourquoi choisir ZENDRIX ?</h2>
+<p class="subtitle">Une plateforme pensée pour simplifier votre quotidien.</p>
+<div class="features">
+<div class="feature"><div class="emoji">🔎</div><h3>Recherche facile</h3><p>Retrouvez les prestations qui vous intéressent rapidement.</p></div>
+<div class="feature"><div class="emoji">🤝</div><h3>Mise en relation</h3><p>Découvrez des prestataires et préparez vos demandes.</p></div>
+<div class="feature"><div class="emoji">🌍</div><h3>Plusieurs services</h3><p>Un large choix de catégories sur une seule plateforme.</p></div>
+</div>
 </section>
 
 <section class="cta">
-  <h2>Vous proposez des services ?</h2>
-  <p>Rejoignez l'univers ZENDRIX et présentez votre activité.</p>
-  <button class="btn" onclick="alert('Inscription prestataire bientôt disponible !')">Devenir prestataire</button>
+<h2>Vous proposez des services ?</h2>
+<p>Rejoignez ZENDRIX et faites découvrir votre activité.</p>
+<button class="btn" onclick="alert('Espace prestataire bientôt disponible !')">Devenir prestataire</button>
 </section>
 
 <footer>
-  © 2026 ZENDRIX — Plateforme multiservices.
-  <p style="margin-top:10px">Tous vos services, au même endroit.</p>
+<strong>ZENDRIX</strong>
+<p style="margin-top:10px">© 2026 ZENDRIX — Plateforme multiservices.</p>
+<p style="margin-top:8px">Tous vos services, au même endroit.</p>
 </footer>
 
 <script>
-function searchServices() {
-  const value = document.getElementById('searchInput').value.trim();
-  if (!value) {
-    alert('Veuillez saisir un service à rechercher.');
-    return;
-  }
-  const categories = [...document.querySelectorAll('.category')];
-  const found = categories.find(c =>
-    c.innerText.toLowerCase().includes(value.toLowerCase())
-  );
-  if (found) {
-    found.scrollIntoView({behavior:'smooth',block:'center'});
-    found.style.borderColor = '#36d6a0';
-  } else {
-    alert('Aucune catégorie trouvée pour : ' + value);
-  }
+const services=[
+{name:"Réparation de fuite",category:"Plomberie",emoji:"🔧",description:"Recherche et réparation de fuites d'eau.",price:"À partir de 40 €"},
+{name:"Installation de robinet",category:"Plomberie",emoji:"🚰",description:"Installation et remplacement de robinetterie.",price:"À partir de 35 €"},
+{name:"Installation électrique",category:"Électricité",emoji:"⚡",description:"Installation et vérification électrique.",price:"À partir de 50 €"},
+{name:"Coiffure à domicile",category:"Beauté",emoji:"💇",description:"Prestations de coiffure à domicile.",price:"À partir de 25 €"},
+{name:"Soins beauté",category:"Beauté",emoji:"✨",description:"Prestations de beauté et de bien-être.",price:"Sur devis"},
+{name:"Assistance informatique",category:"Informatique",emoji:"💻",description:"Aide et dépannage informatique.",price:"À partir de 30 €"},
+{name:"Ménage à domicile",category:"Ménage",emoji:"🧹",description:"Entretien et nettoyage de votre logement.",price:"À partir de 20 €"},
+{name:"Livraison de colis",category:"Livraison",emoji:"📦",description:"Service de livraison de proximité.",price:"À partir de 10 €"},
+{name:"Transport de personnes",category:"Transport",emoji:"🚗",description:"Déplacement et transport sur réservation.",price:"Sur devis"},
+{name:"Réparation d'appareils",category:"Réparation",emoji:"🛠️",description:"Diagnostic et réparation d'appareils.",price:"Sur devis"},
+{name:"Entretien de jardin",category:"Jardinage",emoji:"🌱",description:"Entretien et nettoyage des espaces verts.",price:"À partir de 25 €"},
+{name:"Soutien scolaire",category:"Cours",emoji:"📚",description:"Accompagnement et aide aux devoirs.",price:"À partir de 15 €"},
+{name:"Photographie événementielle",category:"Photographie",emoji:"📸",description:"Photographies pour vos événements.",price:"Sur devis"}
+];
+
+function renderServices(data,subtitle){
+document.getElementById("serviceSubtitle").textContent=subtitle;
+document.getElementById("serviceList").innerHTML=data.length
+?data.map(s=>`
+<div class="service-card">
+<div class="emoji">${s.emoji}</div>
+<h3>${s.name}</h3>
+<p>${s.description}</p>
+<div class="service-price">${s.price}</div>
+<button onclick="contactService('${s.name}')">Contacter le prestataire</button>
+</div>`).join("")
+:'<p class="empty">Aucun service trouvé. Essayez une autre recherche.</p>';
 }
+
+function filterCategory(category,button){
+document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
+if(button)button.classList.add("active");
+const data=category==="Tous"?services:services.filter(s=>s.category===category);
+renderServices(data,category==="Tous"?"Toutes nos prestations.":"Catégorie : "+category);
+document.getElementById("services").scrollIntoView({behavior:"smooth"});
+}
+
+function searchServices(){
+const value=document.getElementById("searchInput").value.trim().toLowerCase();
+if(!value){renderServices(services,"Toutes nos prestations.");return;}
+const data=services.filter(s=>(s.name+" "+s.category+" "+s.description).toLowerCase().includes(value));
+renderServices(data,data.length+" résultat(s) pour « "+value+" ».");
+document.getElementById("services").scrollIntoView({behavior:"smooth"});
+}
+
+document.getElementById("searchInput").addEventListener("keydown",e=>{
+if(e.key==="Enter")searchServices();
+});
+
+function contactService(name){
+alert("La mise en contact pour « "+name+" » sera bientôt disponible sur ZENDRIX.");
+}
+
+renderServices(services,"Découvrez toutes nos prestations.");
 </script>
 </body>
 </html>
-
