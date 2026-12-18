@@ -2,74 +2,112 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zendrix - Plateforme multiservices</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f3f7fc;
-      color: #172b4d;
-    }
-    header {
-      background: #0756c9;
-      color: white;
-      padding: 22px;
-      text-align: center;
-    }
-    header h1 { margin: 0; font-size: 30px; }
-    main {
-      max-width: 650px;
-      margin: 35px auto;
-      padding: 20px;
-    }
-    .card {
-      background: white;
-      padding: 25px;
-      border-radius: 15px;
-      box-shadow: 0 4px 18px #00000012;
-      margin-bottom: 20px;
-    }
-    h2 { color: #0756c9; }
-    input, select {
-      width: 100%;
-      padding: 13px;
-      margin: 9px 0;
-      border: 1px solid #ccd7e5;
-      border-radius: 8px;
-      font-size: 16px;
-    }
-    button {
-      width: 100%;
-      padding: 14px;
-      margin-top: 12px;
-      border: 0;
-      border-radius: 8px;
-      background: #0756c9;
-      color: white;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    button.secondary { background: #e7effb; color: #0756c9; }
-    .hidden { display: none; }
-    .services {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-    .service {
-      background: #edf4ff;
-      padding: 15px;
-      border-radius: 9px;
-      text-align: center;
-    }
-    #message { margin-top: 12px; color: #0756c9; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZENDRIX - Plateforme multiservices</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f7fc;
+  color: #172b4d;
+}
+
+header {
+  background: #0756c9;
+  color: white;
+  padding: 22px;
+  text-align: center;
+}
+
+header h1 { margin: 0; font-size: 30px; }
+
+main {
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 18px #00000012;
+  margin-bottom: 20px;
+}
+
+h2, h3 { color: #0756c9; }
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  margin: 9px 0;
+  border: 1px solid #ccd7e5;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #0756c9;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #e7effb;
+  color: #0756c9;
+}
+
+.hidden { display: none !important; }
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.service {
+  background: #edf4ff;
+  color: #0756c9;
+  border: 2px solid transparent;
+  padding: 17px 8px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+  margin: 0;
+}
+
+.service:hover {
+  background: #dceaff;
+  border-color: #0756c9;
+}
+
+#message {
+  margin-top: 12px;
+  color: #0756c9;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.back {
+  background: #e7effb;
+  color: #0756c9;
+}
+
+</style>
 </head>
+
 <body>
 
 <header>
@@ -78,72 +116,103 @@
 </header>
 
 <main>
-  <section id="home" class="card">
-    <h2>Bienvenue sur Zendrix</h2>
-    <p>Trouvez le professionnel qu'il vous faut ou proposez vos services.</p>
-    <button onclick="show('signup')">Créer un compte</button>
-    <button class="secondary" onclick="show('login')">Se connecter</button>
-  </section>
 
-  <section id="signup" class="card hidden">
-    <h2>Créer un compte</h2>
-    <input id="name" placeholder="Nom complet">
-    <input id="phone" placeholder="Téléphone">
-    <input id="email" type="email" placeholder="Adresse e-mail">
-    <input id="password" type="password" placeholder="Mot de passe">
-    <select id="role">
-      <option value="particulier">Particulier</option>
-      <option value="prestataire">Prestataire</option>
-    </select>
-    <button onclick="signup()">S'inscrire</button>
-    <button class="secondary" onclick="show('home')">Retour</button>
-  </section>
+<section id="home" class="card">
+  <h2>Bienvenue sur Zendrix</h2>
+  <p>Trouvez le professionnel qu'il vous faut ou proposez vos services.</p>
+  <button onclick="show('signup')">Créer un compte</button>
+  <button class="secondary" onclick="show('login')">Se connecter</button>
+</section>
 
-  <section id="login" class="card hidden">
-    <h2>Connexion</h2>
-    <input id="loginEmail" type="email" placeholder="Adresse e-mail">
-    <input id="loginPassword" type="password" placeholder="Mot de passe">
-    <button onclick="login()">Se connecter</button>
-    <button class="secondary" onclick="show('home')">Retour</button>
-  </section>
+<section id="signup" class="card hidden">
+  <h2>Créer un compte</h2>
+  <input id="name" placeholder="Nom complet">
+  <input id="phone" placeholder="Téléphone">
+  <input id="email" type="email" placeholder="Adresse e-mail">
+  <input id="password" type="password" placeholder="Mot de passe">
 
-  <section id="dashboard" class="card hidden">
-    <h2 id="welcome"></h2>
-    <p id="description"></p>
-    <div id="clientArea" class="hidden">
-      <h3>Nos services</h3>
-      <div class="services">
-        <div class="service">💇 Coiffure</div>
-        <div class="service">💄 Beauté</div>
-        <div class="service">🔧 Plomberie</div>
-        <div class="service">⚡ Électricité</div>
-        <div class="service">🧹 Ménage</div>
-        <div class="service">📸 Photographie</div>
-        <div class="service">💻 Informatique</div>
-        <div class="service">🚚 Déménagement</div>
-        <div class="service">🌱 Jardinage</div>
-        <div class="service">📚 Cours particuliers</div>
-      </div>
+  <select id="role">
+    <option value="particulier">Particulier</option>
+    <option value="prestataire">Prestataire</option>
+  </select>
+
+  <button onclick="signup()">S'inscrire</button>
+  <button class="secondary" onclick="show('home')">Retour</button>
+</section>
+
+<section id="login" class="card hidden">
+  <h2>Connexion</h2>
+  <input id="loginEmail" type="email" placeholder="Adresse e-mail">
+  <input id="loginPassword" type="password" placeholder="Mot de passe">
+  <button onclick="login()">Se connecter</button>
+  <button class="secondary" onclick="show('home')">Retour</button>
+</section>
+
+<section id="dashboard" class="card hidden">
+  <h2 id="welcome"></h2>
+  <p id="description"></p>
+
+  <div id="clientArea" class="hidden">
+    <h3>Nos services</h3>
+    <p>Choisissez le service dont vous avez besoin.</p>
+
+    <div class="services">
+      <button class="service" onclick="openService('Coiffure')">💇 Coiffure</button>
+      <button class="service" onclick="openService('Beauté')">💄 Beauté</button>
+      <button class="service" onclick="openService('Plomberie')">🔧 Plomberie</button>
+      <button class="service" onclick="openService('Électricité')">⚡ Électricité</button>
+      <button class="service" onclick="openService('Ménage')">🧹 Ménage</button>
+      <button class="service" onclick="openService('Photographie')">📸 Photographie</button>
+      <button class="service" onclick="openService('Informatique')">💻 Informatique</button>
+      <button class="service" onclick="openService('Déménagement')">🚚 Déménagement</button>
+      <button class="service" onclick="openService('Jardinage')">🌱 Jardinage</button>
+      <button class="service" onclick="openService('Cours particuliers')">📚 Cours particuliers</button>
     </div>
-    <div id="proArea" class="hidden">
-      <h3>Espace prestataire</h3>
-      <p>Bienvenue dans votre espace professionnel.</p>
-      <p>Vous pourrez bientôt publier vos services et recevoir des demandes.</p>
-    </div>
-    <button onclick="logout()">Se déconnecter</button>
-  </section>
+  </div>
 
-  <p id="message"></p>
+  <div id="proArea" class="hidden">
+    <h3>Espace prestataire</h3>
+    <p>Bienvenue dans votre espace professionnel.</p>
+    <p>Développez votre activité avec Zendrix.</p>
+    <p>La publication des services sera ajoutée dans une prochaine étape.</p>
+  </div>
+
+  <button onclick="logout()">Se déconnecter</button>
+</section>
+
+<section id="serviceDetails" class="card hidden">
+  <h2 id="serviceTitle"></h2>
+  <p id="serviceDescription"></p>
+
+  <h3>Professionnels disponibles</h3>
+  <div id="professionals">
+    <p>Les annonces des professionnels apparaîtront ici dès que la publication des services sera connectée.</p>
+  </div>
+
+  <button class="back" onclick="backToServices()">← Retour aux services</button>
+  <button class="secondary" onclick="logout()">Se déconnecter</button>
+</section>
+
+<p id="message"></p>
+
 </main>
 
 <script>
 const SUPABASE_URL = "https://ekfyagvnnrljikejsxyp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_CX5ynUAkb00dw2tECzx1qg_h41HsjAz";
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let currentRole = null;
 
 function show(section) {
-  document.querySelectorAll("main section").forEach(s => s.classList.add("hidden"));
+  document.querySelectorAll("main section").forEach(s => {
+    s.classList.add("hidden");
+  });
+
   document.getElementById(section).classList.remove("hidden");
   document.getElementById("message").textContent = "";
 }
@@ -163,19 +232,31 @@ async function signup() {
     return msg("Remplis tous les champs.");
   }
 
+  if (password.length < 6) {
+    return msg("Le mot de passe doit contenir au moins 6 caractères.");
+  }
+
   const { data, error } = await db.auth.signUp({
-    email, password,
-    options: { data: { full_name, phone, role } }
+    email,
+    password,
+    options: {
+      data: { full_name, phone, role }
+    }
   });
 
   if (error) return msg(error.message);
 
   if (data.session) {
-    await saveProfile(data.user, full_name, phone, role);
-    return openDashboard(role, full_name);
+    try {
+      await saveProfile(data.user, full_name, phone, role);
+      openDashboard(role, full_name);
+    } catch (e) {
+      msg(e.message);
+    }
+    return;
   }
 
-  msg("Inscription réussie ! Vérifie tes e-mails, puis connecte-toi.");
+  msg("Inscription réussie ! Vérifie tes e-mails puis connecte-toi.");
   show("login");
 }
 
@@ -185,7 +266,9 @@ async function saveProfile(user, full_name, phone, role) {
     full_name,
     phone,
     role
-  }, { onConflict: "user_id" });
+  }, {
+    onConflict: "user_id"
+  });
 
   if (error) throw error;
 }
@@ -194,7 +277,14 @@ async function login() {
   const email = document.getElementById("loginEmail").value.trim();
   const password = document.getElementById("loginPassword").value;
 
-  const { data, error } = await db.auth.signInWithPassword({ email, password });
+  if (!email || !password) {
+    return msg("Remplis ton adresse e-mail et ton mot de passe.");
+  }
+
+  const { data, error } = await db.auth.signInWithPassword({
+    email,
+    password
+  });
 
   if (error) return msg(error.message);
 
@@ -217,6 +307,7 @@ async function login() {
         metadata.phone || "",
         metadata.role || "particulier"
       );
+
       profile = {
         full_name: metadata.full_name || "Utilisateur",
         role: metadata.role || "particulier"
@@ -226,27 +317,64 @@ async function login() {
     }
   }
 
-  openDashboard(profile.role, profile.full_name);
+  openDashboard(
+    profile.role,
+    profile.full_name || "Utilisateur"
+  );
 }
 
 function openDashboard(role, name) {
-  document.getElementById("welcome").textContent = "Bienvenue " + name;
-  document.getElementById("clientArea").classList.toggle("hidden", role !== "particulier");
-  document.getElementById("proArea").classList.toggle("hidden", role !== "prestataire");
+  currentRole = role;
+
+  document.getElementById("welcome").textContent =
+    "Bienvenue " + name;
+
+  document.getElementById("clientArea").classList.toggle(
+    "hidden",
+    role !== "particulier"
+  );
+
+  document.getElementById("proArea").classList.toggle(
+    "hidden",
+    role !== "prestataire"
+  );
+
   document.getElementById("description").textContent =
     role === "particulier"
       ? "Trouvez facilement les prestataires dont vous avez besoin."
       : "Développez votre activité avec Zendrix.";
+
+  show("dashboard");
+}
+
+function openService(category) {
+  if (currentRole !== "particulier") return;
+
+  document.getElementById("serviceTitle").textContent = category;
+
+  document.getElementById("serviceDescription").textContent =
+    "Découvrez les professionnels proposant des services de " + category + ".";
+
+  document.getElementById("professionals").innerHTML =
+    "<p>Les annonces des professionnels apparaîtront ici dès que la publication des services sera connectée.</p>";
+
+  show("serviceDetails");
+}
+
+function backToServices() {
   show("dashboard");
 }
 
 async function logout() {
-  await db.auth.signOut();
+  const { error } = await db.auth.signOut();
+
+  if (error) return msg(error.message);
+
+  currentRole = null;
   show("home");
   msg("Déconnexion réussie.");
 }
 </script>
 
 </body>
-          </html>
-          
+</html>
