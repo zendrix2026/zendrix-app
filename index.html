@@ -4,199 +4,240 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7138c9">
 <title>ZENDRIX - Plateforme multiservices</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+:root{
+--purple:#7138c9;
+--dark:#47218a;
+--light:#f5f0ff;
+--text:#29213b;
+--muted:#766d86;
+--border:#e7def5;
+--white:#fff;
 }
 
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #F3EEFF;
-  color: #29213D;
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f8f6fc;
+color:var(--text);
 }
 
-header {
-  background: #7546D8;
-  color: white;
-  padding: 25px 20px;
-  text-align: center;
+header{
+background:linear-gradient(135deg,#47218a,#7138c9,#9664e8);
+color:white;
+padding:35px 20px;
+text-align:center;
+border-radius:0 0 28px 28px;
+box-shadow:0 5px 20px #47218a25;
 }
 
-header h1 {
-  margin: 0;
-  font-size: 30px;
-  letter-spacing: 1px;
+header h1{
+margin:0;
+font-size:34px;
+letter-spacing:3px;
 }
 
-header p {
-  margin-bottom: 0;
+header p{
+margin:9px 0 0;
+opacity:.9;
+font-size:15px;
 }
 
-main {
-  max-width: 650px;
-  margin: 30px auto;
-  padding: 20px;
+main{
+max-width:680px;
+margin:28px auto;
+padding:18px;
 }
 
-.card {
-  background: white;
-  padding: 25px;
-  border-radius: 18px;
-  box-shadow: 0 5px 22px #7546D81A;
-  margin-bottom: 20px;
+.card{
+background:white;
+padding:25px;
+border-radius:20px;
+box-shadow:0 5px 25px #34205b0c;
+border:1px solid #f0eafa;
+margin-bottom:20px;
 }
 
-h2, h3 {
-  color: #7546D8;
+h2,h3{
+color:var(--dark);
 }
 
-input, select, textarea {
-  width: 100%;
-  padding: 14px;
-  margin: 9px 0;
-  border: 1px solid #D8CCF5;
-  border-radius: 12px;
-  font-size: 16px;
-  font-family: Arial, sans-serif;
-  background: white;
-  color: #29213D;
+h2{
+font-size:23px;
 }
 
-input:focus, select:focus, textarea:focus {
-  outline: 2px solid #A78BFA;
-  border-color: #7546D8;
+h3{
+font-size:18px;
 }
 
-textarea {
-  min-height: 100px;
-  resize: vertical;
+p{
+line-height:1.6;
 }
 
-label {
-  display: block;
-  margin-top: 12px;
-  font-weight: bold;
-  color: #44345F;
+input,select,textarea{
+width:100%;
+padding:14px;
+margin:8px 0;
+border:1px solid var(--border);
+border-radius:11px;
+font-size:15px;
+font-family:Arial,sans-serif;
+background:#fdfcff;
+color:var(--text);
+outline:none;
 }
 
-button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 12px;
-  border: 0;
-  border-radius: 12px;
-  background: #7546D8;
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: background 0.2s;
+input:focus,select:focus,textarea:focus{
+border-color:var(--purple);
+box-shadow:0 0 0 3px #7138c91a;
 }
 
-button:hover {
-  background: #6036BD;
+textarea{
+min-height:110px;
+resize:vertical;
 }
 
-button.secondary, .back {
-  background: #EAE1FF;
-  color: #7546D8;
+button{
+width:100%;
+padding:14px;
+margin-top:12px;
+border:0;
+border-radius:11px;
+background:var(--purple);
+color:white;
+font-size:15px;
+font-weight:bold;
+cursor:pointer;
+transition:.2s;
 }
 
-button.secondary:hover, .back:hover {
-  background: #DCCEFF;
+button:hover{
+background:var(--dark);
 }
 
-.hidden {
-  display: none !important;
+button.secondary,.back{
+background:var(--light);
+color:var(--dark);
 }
 
-.services {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
+button.secondary:hover,.back:hover{
+background:#e9ddfb;
 }
 
-.service {
-  background: #F3EEFF;
-  color: #7546D8;
-  border: 2px solid transparent;
-  padding: 17px 8px;
-  border-radius: 12px;
-  cursor: pointer;
-  font-size: 15px;
-  margin: 0;
+.hidden{
+display:none!important;
 }
 
-.service:hover {
-  background: #E5D9FF;
-  border-color: #7546D8;
+.services{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
 }
 
-#message {
-  margin-top: 12px;
-  color: #7546D8;
-  text-align: center;
-  overflow-wrap: anywhere;
+.service{
+background:var(--light);
+color:var(--dark);
+border:1px solid var(--border);
+padding:20px 8px;
+border-radius:14px;
+cursor:pointer;
+font-size:14px;
+margin:0;
 }
 
-.announcement {
-  background: #F8F5FF;
-  border: 1px solid #E5D9FF;
-  border-radius: 12px;
-  padding: 16px;
-  margin: 12px 0;
+.service:hover{
+background:#eadcfb;
+border-color:var(--purple);
+transform:translateY(-2px);
 }
 
-.announcement h4 {
-  color: #7546D8;
-  margin: 0 0 10px;
-  font-size: 19px;
+#message{
+margin-top:15px;
+color:var(--purple);
+text-align:center;
+overflow-wrap:anywhere;
+font-size:14px;
+font-weight:bold;
 }
 
-.announcement p {
-  overflow-wrap: anywhere;
+.announcement{
+background:#faf8ff;
+border:1px solid var(--border);
+border-radius:14px;
+padding:17px;
+margin:12px 0;
 }
 
-.price {
-  font-weight: bold;
-  color: #7546D8;
-  font-size: 18px;
+.announcement h4{
+color:var(--dark);
+margin:0 0 10px;
+font-size:18px;
 }
 
-.empty {
-  text-align: center;
-  padding: 20px;
-  color: #786B91;
+.announcement p{
+overflow-wrap:anywhere;
 }
 
-.small {
-  font-size: 13px;
-  color: #786B91;
+.price{
+font-weight:bold;
+color:var(--purple);
+font-size:18px;
 }
 
-.form-intro {
-  color: #786B91;
-  font-size: 14px;
-  margin-top: -5px;
+.empty{
+text-align:center;
+padding:20px;
+color:var(--muted);
 }
 
-@media (max-width: 480px) {
-  main {
-    margin: 12px auto;
-    padding: 12px;
-  }
+.small{
+font-size:13px;
+color:var(--muted);
+}
 
-  .card {
-    padding: 20px;
-  }
+label{
+display:block;
+font-size:14px;
+font-weight:bold;
+color:var(--dark);
+margin-top:12px;
+}
 
-  .services {
-    grid-template-columns: repeat(2, 1fr);
-  }
+footer{
+text-align:center;
+padding:20px;
+color:var(--muted);
+font-size:13px;
+}
+
+@media(max-width:480px){
+header{
+padding:28px 15px;
+}
+header h1{
+font-size:29px;
+}
+main{
+margin:15px auto;
+padding:12px;
+}
+.card{
+padding:19px;
+border-radius:16px;
+}
+.services{
+gap:9px;
+}
+.service{
+padding:17px 5px;
+font-size:13px;
+}
 }
 </style>
 </head>
@@ -204,560 +245,429 @@ button.secondary:hover, .back:hover {
 <body>
 
 <header>
-  <h1>ZENDRIX</h1>
-  <p>La plateforme multiservices</p>
+<h1>ZENDRIX</h1>
+<p>Des idées, des services, des solutions.</p>
 </header>
 
 <main>
 
 <section id="home" class="card">
-  <h2>Bienvenue sur Zendrix</h2>
-  <p>Trouvez le professionnel qu'il vous faut ou proposez vos services.</p>
-  <button onclick="show('signup')">Créer un compte</button>
-  <button class="secondary" onclick="show('login')">Se connecter</button>
+<h2>Bienvenue sur Zendrix</h2>
+<p>Besoin d'un service ou envie de proposer ton savoir-faire ? Trouve des solutions simplement avec Zendrix.</p>
+<button onclick="show('signup')">Créer un compte</button>
+<button class="secondary" onclick="show('login')">Se connecter</button>
 </section>
 
 <section id="signup" class="card hidden">
-  <h2>Créer un compte</h2>
-  <p class="form-intro">Quelques informations pour commencer.</p>
+<h2>Créer un compte</h2>
+<p>Rejoins la communauté Zendrix.</p>
 
-  <input id="name" type="text" placeholder="Nom complet" autocomplete="name">
+<input id="name" placeholder="Ton nom complet">
+<input id="phone" type="tel" placeholder="Ton numéro de téléphone">
+<input id="email" type="email" placeholder="Ton adresse e-mail">
+<input id="password" type="password" placeholder="Choisis un mot de passe">
 
-  <label for="email">Adresse e-mail</label>
-  <input id="email" type="email" placeholder="Votre adresse e-mail" autocomplete="email">
+<label>Comment souhaites-tu utiliser Zendrix ?</label>
+<select id="role">
+<option value="particulier">Je cherche un service</option>
+<option value="prestataire">Je propose des services</option>
+</select>
 
-  <label for="password">Mot de passe</label>
-  <input id="password" type="password" placeholder="Créer un mot de passe" autocomplete="new-password">
-
-  <label for="confirmPassword">Confirmer le mot de passe</label>
-  <input id="confirmPassword" type="password" placeholder="Confirmer le mot de passe" autocomplete="new-password">
-
-  <label for="role">Comment souhaitez-vous utiliser Zendrix ?</label>
-  <select id="role">
-    <option value="particulier">Trouver un professionnel</option>
-    <option value="prestataire">Devenir professionnel</option>
-  </select>
-
-  <button onclick="signup()">Créer mon compte</button>
-  <button class="secondary" onclick="show('home')">Retour</button>
-</section>
-
-<section id="verifySignup" class="card hidden">
-  <h2>Vérifiez votre adresse e-mail</h2>
-  <p>Un code de vérification vous a été envoyé par e-mail.</p>
-
-  <input
-    id="signupToken"
-    type="text"
-    inputmode="numeric"
-    maxlength="6"
-    placeholder="Code à 6 chiffres"
-    autocomplete="one-time-code"
-  >
-
-  <button onclick="verifySignupCode()">Vérifier mon compte</button>
-  <button class="secondary" onclick="resendSignupCode()">Renvoyer le code</button>
-  <button class="secondary" onclick="show('login')">Retour à la connexion</button>
+<button onclick="signup()">Créer mon compte</button>
+<button class="secondary" onclick="show('home')">Retour</button>
 </section>
 
 <section id="login" class="card hidden">
-  <h2>Connexion</h2>
-
-  <input id="loginEmail" type="email" placeholder="Adresse e-mail" autocomplete="email">
-  <input id="loginPassword" type="password" placeholder="Mot de passe" autocomplete="current-password">
-
-  <button onclick="login()">Se connecter</button>
-  <button class="secondary" onclick="show('home')">Retour</button>
+<h2>Content de te revoir !</h2>
+<input id="loginEmail" type="email" placeholder="Adresse e-mail">
+<input id="loginPassword" type="password" placeholder="Mot de passe">
+<button onclick="login()">Se connecter</button>
+<button class="secondary" onclick="show('home')">Retour</button>
 </section>
 
 <section id="dashboard" class="card hidden">
-  <h2 id="welcome"></h2>
-  <p id="description"></p>
+<h2 id="welcome"></h2>
+<p id="description"></p>
 
-  <div id="clientArea" class="hidden">
-    <h3>Nos services</h3>
-    <p>Choisissez le service dont vous avez besoin.</p>
+<div id="clientArea" class="hidden">
+<h3>Que recherches-tu ?</h3>
+<p>Choisis une catégorie pour découvrir les professionnels disponibles.</p>
 
-    <div class="services">
-      <button class="service" onclick="openService('Coiffure')">💇 Coiffure</button>
-      <button class="service" onclick="openService('Beauté')">💄 Beauté</button>
-      <button class="service" onclick="openService('Plomberie')">🔧 Plomberie</button>
-      <button class="service" onclick="openService('Électricité')">⚡ Électricité</button>
-      <button class="service" onclick="openService('Ménage')">🧹 Ménage</button>
-      <button class="service" onclick="openService('Photographie')">📸 Photographie</button>
-      <button class="service" onclick="openService('Informatique')">💻 Informatique</button>
-      <button class="service" onclick="openService('Déménagement')">🚚 Déménagement</button>
-      <button class="service" onclick="openService('Jardinage')">🌱 Jardinage</button>
-      <button class="service" onclick="openService('Cours particuliers')">📚 Cours particuliers</button>
-    </div>
-  </div>
+<div class="services">
+<button class="service" onclick="openService('Coiffure')">💇 Coiffure</button>
+<button class="service" onclick="openService('Beauté')">💄 Beauté</button>
+<button class="service" onclick="openService('Plomberie')">🔧 Plomberie</button>
+<button class="service" onclick="openService('Électricité')">⚡ Électricité</button>
+<button class="service" onclick="openService('Ménage')">🧹 Ménage</button>
+<button class="service" onclick="openService('Photographie')">📸 Photographie</button>
+<button class="service" onclick="openService('Informatique')">💻 Informatique</button>
+<button class="service" onclick="openService('Déménagement')">🚚 Déménagement</button>
+<button class="service" onclick="openService('Jardinage')">🌱 Jardinage</button>
+<button class="service" onclick="openService('Cours particuliers')">📚 Cours particuliers</button>
+</div>
+</div>
 
-  <div id="proArea" class="hidden">
-    <h3>Espace professionnel</h3>
-    <p>Publiez vos services et trouvez de nouveaux clients.</p>
+<div id="proArea" class="hidden">
+<h3>Mon espace professionnel</h3>
+<p>Présente tes services et trouve de nouveaux clients.</p>
 
-    <div class="announcement">
-      <h3>Publier un service</h3>
+<div class="announcement">
+<h3>Publier un service</h3>
 
-      <input id="serviceName" placeholder="Titre de votre annonce">
+<input id="serviceName" placeholder="Nom de ton service">
 
-      <textarea id="serviceText" placeholder="Décrivez votre service et votre expérience..."></textarea>
+<textarea id="serviceText" placeholder="Décris ton service..."></textarea>
 
-      <label for="serviceCategory">Catégorie</label>
-      <select id="serviceCategory">
-        <option value="">Choisir une catégorie</option>
-        <option>Coiffure</option>
-        <option>Beauté</option>
-        <option>Plomberie</option>
-        <option>Électricité</option>
-        <option>Ménage</option>
-        <option>Photographie</option>
-        <option>Informatique</option>
-        <option>Déménagement</option>
-        <option>Jardinage</option>
-        <option>Cours particuliers</option>
-      </select>
+<label>Catégorie</label>
+<select id="serviceCategory">
+<option value="">Choisir une catégorie</option>
+<option>Coiffure</option>
+<option>Beauté</option>
+<option>Plomberie</option>
+<option>Électricité</option>
+<option>Ménage</option>
+<option>Photographie</option>
+<option>Informatique</option>
+<option>Déménagement</option>
+<option>Jardinage</option>
+<option>Cours particuliers</option>
+</select>
 
-      <input id="servicePrice" type="number" min="0" step="0.01" placeholder="Prix en euros (€)">
-      <input id="servicePhone" type="tel" placeholder="Téléphone de contact (facultatif)">
+<input id="servicePrice" type="number" min="0" step="0.01" placeholder="Prix en euros (€)">
+<input id="servicePhone" type="tel" placeholder="Téléphone de contact (facultatif)">
 
-      <button onclick="publishService()">Publier mon annonce</button>
-    </div>
+<button onclick="publishService()">Publier mon service</button>
+</div>
 
-    <h3>Mes annonces</h3>
-    <div id="myServices">
-      <p class="empty">Chargement de vos annonces...</p>
-    </div>
-  </div>
+<h3>Mes annonces</h3>
+<div id="myServices">
+<p class="empty">Chargement de tes annonces...</p>
+</div>
+</div>
 
-  <button onclick="logout()">Se déconnecter</button>
+<button onclick="logout()">Se déconnecter</button>
 </section>
 
 <section id="serviceDetails" class="card hidden">
-  <h2 id="serviceTitle"></h2>
-  <p id="serviceDescription"></p>
-
-  <h3>Professionnels disponibles</h3>
-  <div id="professionals">
-    <p class="empty">Chargement des annonces...</p>
-  </div>
-
-  <button class="back" onclick="backToServices()">← Retour aux services</button>
-  <button class="secondary" onclick="logout()">Se déconnecter</button>
+<h2 id="serviceTitle"></h2>
+<p id="serviceDescription"></p>
+<h3>Professionnels disponibles</h3>
+<div id="professionals">
+<p class="empty">Chargement des annonces...</p>
+</div>
+<button class="back" onclick="backToServices()">← Retour aux services</button>
+<button class="secondary" onclick="logout()">Se déconnecter</button>
 </section>
 
 <p id="message"></p>
 
 </main>
 
+<footer>
+<p>© ZENDRIX - Tous droits réservés</p>
+<p>Une plateforme, plusieurs possibilités.</p>
+</footer>
+
 <script>
 const SUPABASE_URL = "https://ekfyagvnnrljikejsxyp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_CX5ynUAkb00dw2tECzx1qg_h41HsjAz";
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let currentRole = null;
 let currentCategory = null;
 
-function show(section) {
-  document.querySelectorAll("main section").forEach(s => {
-    s.classList.add("hidden");
-  });
-
-  document.getElementById(section).classList.remove("hidden");
-  document.getElementById("message").textContent = "";
+function show(section){
+document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(section).classList.remove("hidden");
+document.getElementById("message").textContent="";
 }
 
-function msg(text) {
-  document.getElementById("message").textContent = text;
+function msg(text){
+document.getElementById("message").textContent=text;
 }
 
-async function saveProfile(user, full_name, phone, role) {
-  const { error } = await db.from("profiles").upsert({
-    user_id: user.id,
-    full_name,
-    phone,
-    role
-  }, {
-    onConflict: "user_id"
-  });
+async function saveProfile(user,full_name,phone,role){
+const {error}=await db.from("profiles").upsert({
+user_id:user.id,
+full_name,
+phone,
+role
+},{onConflict:"user_id"});
 
-  if (error) throw error;
+if(error)throw error;
 }
 
-async function signup() {
-  const full_name = document.getElementById("name").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const confirmPassword = document.getElementById("confirmPassword").value;
-  const role = document.getElementById("role").value;
+async function signup(){
+const full_name=document.getElementById("name").value.trim();
+const phone=document.getElementById("phone").value.trim();
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+const role=document.getElementById("role").value;
 
-  if (!full_name || !email || !password || !confirmPassword) {
-    return msg("Remplis tous les champs.");
-  }
+if(!full_name||!phone||!email||!password)
+return msg("Remplis tous les champs.");
 
-  if (password.length < 6) {
-    return msg("Le mot de passe doit contenir au moins 6 caractères.");
-  }
+if(password.length<6)
+return msg("Le mot de passe doit contenir au moins 6 caractères.");
 
-  if (password !== confirmPassword) {
-    return msg("Les mots de passe ne correspondent pas.");
-  }
+const {data,error}=await db.auth.signUp({
+email,
+password,
+options:{data:{full_name,phone,role}}
+});
 
-  const { data, error } = await db.auth.signUp({
-    email,
-    password,
-    options: {
-      data: {
-        full_name,
-        phone: "",
-        role
-      }
-    }
-  });
+if(error)return msg(error.message);
 
-  if (error) {
-    return msg(error.message);
-  }
-
-  if (data.session && data.user) {
-    try {
-      await saveProfile(data.user, full_name, "", role);
-      openDashboard(role, full_name);
-    } catch (e) {
-      msg("Compte créé, mais erreur lors de l'enregistrement du profil : " + e.message);
-    }
-    return;
-  }
-
-  document.getElementById("verifySignup").dataset.email = email;
-  document.getElementById("signupToken").value = "";
-
-  show("verifySignup");
-  msg("Consulte ta boîte mail pour récupérer ton code à 6 chiffres.");
+if(data.session){
+try{
+await saveProfile(data.user,full_name,phone,role);
+openDashboard(role,full_name);
+}catch(e){
+msg(e.message);
+}
+return;
 }
 
-async function verifySignupCode() {
-  const email = document.getElementById("verifySignup").dataset.email;
-  const token = document.getElementById("signupToken").value.trim();
-
-  if (!email) {
-    return msg("Adresse e-mail introuvable. Recommence l'inscription.");
-  }
-
-  if (!/^\d{6}$/.test(token)) {
-    return msg("Entre un code valide à 6 chiffres.");
-  }
-
-  const { data, error } = await db.auth.verifyOtp({
-    email,
-    token,
-    type: "signup"
-  });
-
-  if (error) {
-    return msg("Code incorrect ou expiré : " + error.message);
-  }
-
-  const user = data.user || data.session?.user;
-
-  if (!user) {
-    return msg("Impossible de récupérer ton compte. Réessaie.");
-  }
-
-  const metadata = user.user_metadata || {};
-  const role = metadata.role || "particulier";
-  const full_name = metadata.full_name || "Utilisateur";
-
-  try {
-    await saveProfile(user, full_name, metadata.phone || "", role);
-    document.getElementById("verifySignup").dataset.email = "";
-    openDashboard(role, full_name);
-  } catch (e) {
-    msg("Ton compte est vérifié, mais le profil n'a pas pu être enregistré : " + e.message);
-  }
+msg("Inscription réussie ! Vérifie tes e-mails puis connecte-toi.");
+show("login");
 }
 
-async function resendSignupCode() {
-  const email = document.getElementById("verifySignup").dataset.email;
+async function login(){
+const email=document.getElementById("loginEmail").value.trim();
+const password=document.getElementById("loginPassword").value;
 
-  if (!email) {
-    return msg("Adresse e-mail introuvable. Recommence l'inscription.");
-  }
+if(!email||!password)
+return msg("Remplis ton adresse e-mail et ton mot de passe.");
 
-  const { error } = await db.auth.resend({
-    type: "signup",
-    email
-  });
+const {data,error}=await db.auth.signInWithPassword({email,password});
 
-  if (error) {
-    return msg(error.message);
-  }
+if(error)return msg(error.message);
 
-  msg("Un nouveau code a été envoyé.");
+const user=data.user;
+const metadata=user.user_metadata||{};
+
+let {data:profile,error:profileError}=await db
+.from("profiles")
+.select("*")
+.eq("user_id",user.id)
+.maybeSingle();
+
+if(profileError)return msg(profileError.message);
+
+if(!profile){
+try{
+await saveProfile(
+user,
+metadata.full_name||"",
+metadata.phone||"",
+metadata.role||"particulier"
+);
+
+profile={
+full_name:metadata.full_name||"Utilisateur",
+role:metadata.role||"particulier"
+};
+
+}catch(e){
+return msg(e.message);
+}
 }
 
-async function login() {
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-
-  if (!email || !password) {
-    return msg("Remplis ton adresse e-mail et ton mot de passe.");
-  }
-
-  const { data, error } = await db.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if (error) {
-    return msg(error.message);
-  }
-
-  const user = data.user;
-  const metadata = user.user_metadata || {};
-
-  let { data: profile, error: profileError } = await db
-    .from("profiles")
-    .select("*")
-    .eq("user_id", user.id)
-    .maybeSingle();
-
-  if (profileError) {
-    return msg(profileError.message);
-  }
-
-  if (!profile) {
-    try {
-      await saveProfile(
-        user,
-        metadata.full_name || "",
-        metadata.phone || "",
-        metadata.role || "particulier"
-      );
-
-      profile = {
-        full_name: metadata.full_name || "Utilisateur",
-        role: metadata.role || "particulier"
-      };
-    } catch (e) {
-      return msg(e.message);
-    }
-  }
-
-  openDashboard(profile.role, profile.full_name || "Utilisateur");
+openDashboard(profile.role,profile.full_name||"Utilisateur");
 }
 
-function openDashboard(role, name) {
-  currentRole = role;
+function openDashboard(role,name){
+currentRole=role;
 
-  document.getElementById("welcome").textContent = "Bienvenue " + name;
+document.getElementById("welcome").textContent="Bienvenue "+name;
 
-  document.getElementById("clientArea").classList.toggle(
-    "hidden",
-    role !== "particulier"
-  );
+document.getElementById("clientArea").classList.toggle("hidden",role!=="particulier");
+document.getElementById("proArea").classList.toggle("hidden",role!=="prestataire");
 
-  document.getElementById("proArea").classList.toggle(
-    "hidden",
-    role !== "prestataire"
-  );
+document.getElementById("description").textContent=
+role==="particulier"
+?"Trouve facilement les professionnels dont tu as besoin."
+:"Développe ton activité avec Zendrix.";
 
-  document.getElementById("description").textContent =
-    role === "particulier"
-      ? "Trouvez facilement les professionnels dont vous avez besoin."
-      : "Développez votre activité avec Zendrix.";
+show("dashboard");
 
-  show("dashboard");
-
-  if (role === "prestataire") {
-    loadMyServices();
-  }
+if(role==="prestataire")loadMyServices();
 }
 
-async function publishService() {
-  if (currentRole !== "prestataire") {
-    return msg("Connectez-vous avec un compte professionnel.");
-  }
+async function publishService(){
+if(currentRole!=="prestataire")
+return msg("Connecte-toi avec un compte professionnel.");
 
-  const title = document.getElementById("serviceName").value.trim();
-  const description = document.getElementById("serviceText").value.trim();
-  const category = document.getElementById("serviceCategory").value;
-  const priceValue = document.getElementById("servicePrice").value;
-  const phone = document.getElementById("servicePhone").value.trim();
+const title=document.getElementById("serviceName").value.trim();
+const description=document.getElementById("serviceText").value.trim();
+const category=document.getElementById("serviceCategory").value;
+const priceValue=document.getElementById("servicePrice").value;
+const phone=document.getElementById("servicePhone").value.trim();
 
-  if (!title || !description || !category) {
-    return msg("Remplis le titre, la description et la catégorie.");
-  }
+if(!title||!description||!category)
+return msg("Remplis le titre, la description et la catégorie.");
 
-  if (priceValue !== "" && Number(priceValue) < 0) {
-    return msg("Le prix ne peut pas être négatif.");
-  }
+if(priceValue!==""&&Number(priceValue)<0)
+return msg("Le prix ne peut pas être négatif.");
 
-  const { data: { user }, error: userError } = await db.auth.getUser();
+const {data:{user},error:userError}=await db.auth.getUser();
 
-  if (userError || !user) {
-    return msg("Ta session a expiré. Reconnecte-toi.");
-  }
+if(userError||!user)
+return msg("Ta session a expiré. Reconnecte-toi.");
 
-  const { error } = await db.from("services").insert({
-    user_id: user.id,
-    title: title,
-    description: description,
-    category: category,
-    price: priceValue === "" ? null : Number(priceValue),
-    phone: phone || null
-  });
+const {error}=await db.from("services").insert({
+user_id:user.id,
+title:title,
+description:description,
+category:category,
+price:priceValue===""?null:Number(priceValue),
+phone:phone||null
+});
 
-  if (error) {
-    return msg("Erreur de publication : " + error.message);
-  }
-
-  document.getElementById("serviceName").value = "";
-  document.getElementById("serviceText").value = "";
-  document.getElementById("serviceCategory").value = "";
-  document.getElementById("servicePrice").value = "";
-  document.getElementById("servicePhone").value = "";
-
-  msg("Ton annonce a été publiée avec succès !");
-  await loadMyServices();
+if(error){
+return msg("Erreur de publication : "+error.message);
 }
 
-function createAnnouncement(service, showPhone = true) {
-  const card = document.createElement("div");
-  card.className = "announcement";
+document.getElementById("serviceName").value="";
+document.getElementById("serviceText").value="";
+document.getElementById("serviceCategory").value="";
+document.getElementById("servicePrice").value="";
+document.getElementById("servicePhone").value="";
 
-  const title = document.createElement("h4");
-  title.textContent = service.title;
-  card.appendChild(title);
+msg("Ton annonce a été publiée avec succès !");
 
-  const description = document.createElement("p");
-  description.textContent = service.description || "Aucune description.";
-  card.appendChild(description);
-
-  const category = document.createElement("p");
-  category.textContent = "Catégorie : " + service.category;
-  card.appendChild(category);
-
-  const price = document.createElement("p");
-  price.className = "price";
-  price.textContent =
-    service.price !== null && service.price !== undefined
-      ? Number(service.price).toLocaleString("fr-FR") + " €"
-      : "Prix à convenir";
-
-  card.appendChild(price);
-
-  if (showPhone && service.phone) {
-    const phone = document.createElement("p");
-    phone.textContent = "Téléphone : " + service.phone;
-    card.appendChild(phone);
-  }
-
-  const date = document.createElement("p");
-  date.className = "small";
-  date.textContent = "Publié le " +
-    new Date(service.created_at).toLocaleDateString("fr-FR");
-
-  card.appendChild(date);
-
-  return card;
+await loadMyServices();
 }
 
-async function loadMyServices() {
-  const container = document.getElementById("myServices");
-  container.replaceChildren();
+function createAnnouncement(service,showPhone=true){
+const card=document.createElement("div");
+card.className="announcement";
 
-  const { data: { user }, error: userError } = await db.auth.getUser();
+const title=document.createElement("h4");
+title.textContent=service.title;
+card.appendChild(title);
 
-  if (userError || !user) {
-    container.textContent = "Reconnecte-toi pour voir tes annonces.";
-    return;
-  }
+const description=document.createElement("p");
+description.textContent=service.description||"Aucune description.";
+card.appendChild(description);
 
-  const { data, error } = await db
-    .from("services")
-    .select("*")
-    .eq("user_id", user.id)
-    .order("created_at", { ascending: false });
+const category=document.createElement("p");
+category.textContent="Catégorie : "+service.category;
+card.appendChild(category);
 
-  if (error) {
-    container.textContent = "Impossible de charger tes annonces : " + error.message;
-    return;
-  }
+const price=document.createElement("p");
+price.className="price";
+price.textContent=service.price!==null&&service.price!==undefined
+?Number(service.price).toLocaleString("fr-FR")+" €"
+:"Prix à convenir";
 
-  if (!data || data.length === 0) {
-    container.innerHTML =
-      '<p class="empty">Tu n’as pas encore publié d’annonce.</p>';
-    return;
-  }
+card.appendChild(price);
 
-  data.forEach(service => {
-    container.appendChild(createAnnouncement(service));
-  });
+if(showPhone&&service.phone){
+const phone=document.createElement("p");
+phone.textContent="Téléphone : "+service.phone;
+card.appendChild(phone);
 }
 
-async function openService(category) {
-  if (currentRole !== "particulier") return;
+const date=document.createElement("p");
+date.className="small";
+date.textContent="Publié le "+new Date(service.created_at).toLocaleDateString("fr-FR");
+card.appendChild(date);
 
-  currentCategory = category;
-
-  document.getElementById("serviceTitle").textContent = category;
-
-  document.getElementById("serviceDescription").textContent =
-    "Découvrez les professionnels proposant des services de " + category + ".";
-
-  show("serviceDetails");
-
-  const container = document.getElementById("professionals");
-  container.innerHTML = '<p class="empty">Recherche des professionnels...</p>';
-
-  const { data, error } = await db
-    .from("services")
-    .select("id,title,description,category,price,phone,created_at")
-    .eq("category", category)
-    .order("created_at", { ascending: false });
-
-  container.replaceChildren();
-
-  if (error) {
-    container.textContent = "Erreur de chargement : " + error.message;
-    return;
-  }
-
-  if (!data || data.length === 0) {
-    const empty = document.createElement("p");
-    empty.className = "empty";
-    empty.textContent =
-      "Aucun professionnel n'a encore publié d'annonce dans cette catégorie.";
-
-    container.appendChild(empty);
-    return;
-  }
-
-  data.forEach(service => {
-    container.appendChild(createAnnouncement(service));
-  });
+return card;
 }
 
-function backToServices() {
-  show("dashboard");
+async function loadMyServices(){
+const container=document.getElementById("myServices");
+container.replaceChildren();
+
+const {data:{user},error:userError}=await db.auth.getUser();
+
+if(userError||!user){
+container.textContent="Reconnecte-toi pour voir tes annonces.";
+return;
 }
 
-async function logout() {
-  const { error } = await db.auth.signOut();
+const {data,error}=await db
+.from("services")
+.select("*")
+.eq("user_id",user.id)
+.order("created_at",{ascending:false});
 
-  if (error) {
-    return msg(error.message);
-  }
+if(error){
+container.textContent="Impossible de charger tes annonces : "+error.message;
+return;
+}
 
-  currentRole = null;
-  currentCategory = null;
+if(!data||data.length===0){
+container.innerHTML='<p class="empty">Tu n’as pas encore publié d’annonce.</p>';
+return;
+}
 
-  show("home");
-  msg("Déconnexion réussie.");
+data.forEach(service=>{
+container.appendChild(createAnnouncement(service));
+});
+}
+
+async function openService(category){
+if(currentRole!=="particulier")return;
+
+currentCategory=category;
+
+document.getElementById("serviceTitle").textContent=category;
+
+document.getElementById("serviceDescription").textContent=
+"Découvre les professionnels proposant des services de "+category+".";
+
+show("serviceDetails");
+
+const container=document.getElementById("professionals");
+container.innerHTML='<p class="empty">Recherche des professionnels...</p>';
+
+const {data,error}=await db
+.from("services")
+.select("id,title,description,category,price,phone,created_at")
+.eq("category",category)
+.order("created_at",{ascending:false});
+
+container.replaceChildren();
+
+if(error){
+container.textContent="Erreur de chargement : "+error.message;
+return;
+}
+
+if(!data||data.length===0){
+const empty=document.createElement("p");
+empty.className="empty";
+empty.textContent="Aucun professionnel n'a encore publié d'annonce dans cette catégorie.";
+container.appendChild(empty);
+return;
+}
+
+data.forEach(service=>{
+container.appendChild(createAnnouncement(service));
+});
+}
+
+function backToServices(){
+show("dashboard");
+}
+
+async function logout(){
+const {error}=await db.auth.signOut();
+
+if(error)return msg(error.message);
+
+currentRole=null;
+currentCategory=null;
+
+show("home");
+msg("Déconnexion réussie.");
 }
 </script>
 
 </body>
 </html>
+
