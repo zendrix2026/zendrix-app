@@ -11,14 +11,19 @@
 <style>
 *{box-sizing:border-box}
 :root{
---purple:#7138c9;--dark:#47218a;--light:#f5f0ff;
---text:#29213b;--muted:#766d86;--border:#e7def5;
+--purple:#7138c9;
+--dark:#47218a;
+--light:#f5f0ff;
+--text:#29213b;
+--muted:#766d86;
+--border:#e7def5;
 }
 body{margin:0;font-family:Arial,sans-serif;background:#f8f6fc;color:var(--text)}
 header{
 background:linear-gradient(135deg,#47218a,#7138c9,#9664e8);
 color:white;padding:35px 20px;text-align:center;
-border-radius:0 0 28px 28px;box-shadow:0 5px 20px #47218a25
+border-radius:0 0 28px 28px;
+box-shadow:0 5px 20px #47218a25
 }
 header h1{margin:0;font-size:34px;letter-spacing:3px}
 header p{margin:9px 0 0;opacity:.9;font-size:15px}
@@ -29,7 +34,8 @@ box-shadow:0 5px 25px #34205b0c;
 border:1px solid #f0eafa;margin-bottom:20px
 }
 h2,h3{color:var(--dark)}
-h2{font-size:23px}h3{font-size:18px}
+h2{font-size:23px}
+h3{font-size:18px}
 p{line-height:1.6}
 input,select,textarea{
 width:100%;padding:14px;margin:8px 0;
@@ -38,28 +44,36 @@ font-size:15px;font-family:Arial,sans-serif;
 background:#fdfcff;color:var(--text);outline:none
 }
 input:focus,select:focus,textarea:focus{
-border-color:var(--purple);box-shadow:0 0 0 3px #7138c91a
+border-color:var(--purple);
+box-shadow:0 0 0 3px #7138c91a
 }
 textarea{min-height:110px;resize:vertical}
 button{
-width:100%;padding:14px;margin-top:12px;border:0;
-border-radius:11px;background:var(--purple);color:white;
-font-size:15px;font-weight:bold;cursor:pointer;transition:.2s
+width:100%;padding:14px;margin-top:12px;
+border:0;border-radius:11px;background:var(--purple);
+color:white;font-size:15px;font-weight:bold;
+cursor:pointer;transition:.2s
 }
 button:hover{background:var(--dark)}
 button.secondary,.back{background:var(--light);color:var(--dark)}
 button.secondary:hover,.back:hover{background:#e9ddfb}
 .hidden{display:none!important}
-.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.services{
+display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px
+}
 .service{
 background:var(--light);color:var(--dark);
 border:1px solid var(--border);padding:20px 8px;
 border-radius:14px;cursor:pointer;font-size:14px;margin:0
 }
-.service:hover{background:#eadcfb;border-color:var(--purple);transform:translateY(-2px)}
+.service:hover{
+background:#eadcfb;border-color:var(--purple);
+transform:translateY(-2px)
+}
 #message{
-margin-top:15px;color:var(--purple);text-align:center;
-overflow-wrap:anywhere;font-size:14px;font-weight:bold
+margin-top:15px;color:var(--purple);
+text-align:center;overflow-wrap:anywhere;
+font-size:14px;font-weight:bold
 }
 .announcement{
 background:#faf8ff;border:1px solid var(--border);
@@ -96,6 +110,7 @@ main{margin:15px auto;padding:12px}
 </head>
 
 <body>
+
 <header>
 <h1>ZENDRIX</h1>
 <p>Des idées, des services, des solutions.</p>
@@ -113,10 +128,11 @@ main{margin:15px auto;padding:12px}
 <section id="signup" class="card hidden">
 <h2>Créer un compte</h2>
 <p>Rejoins la communauté Zendrix.</p>
-<input id="name" placeholder="Ton nom complet">
-<input id="phone" type="tel" placeholder="Ton numéro de téléphone">
-<input id="email" type="email" placeholder="Ton adresse e-mail">
-<input id="password" type="password" placeholder="Choisis un mot de passe">
+
+<input id="name" placeholder="Ton nom complet" autocomplete="name">
+<input id="phone" type="tel" placeholder="Ton numéro de téléphone" autocomplete="tel">
+<input id="email" type="email" placeholder="Ton adresse e-mail" autocomplete="email">
+<input id="password" type="password" placeholder="Choisis un mot de passe" autocomplete="new-password">
 
 <label>Comment souhaites-tu utiliser Zendrix ?</label>
 <select id="role">
@@ -124,15 +140,15 @@ main{margin:15px auto;padding:12px}
 <option value="prestataire">Je propose des services</option>
 </select>
 
-<button onclick="signup()">Créer mon compte</button>
+<button id="signupButton" onclick="signup()">Créer mon compte</button>
 <button class="secondary" onclick="show('home')">Retour</button>
 </section>
 
 <section id="login" class="card hidden">
 <h2>Content de te revoir !</h2>
-<input id="loginEmail" type="email" placeholder="Adresse e-mail">
-<input id="loginPassword" type="password" placeholder="Mot de passe">
-<button onclick="login()">Se connecter</button>
+<input id="loginEmail" type="email" placeholder="Adresse e-mail" autocomplete="email">
+<input id="loginPassword" type="password" placeholder="Mot de passe" autocomplete="current-password">
+<button id="loginButton" onclick="login()">Se connecter</button>
 <button class="secondary" onclick="show('home')">Retour</button>
 </section>
 
@@ -143,6 +159,7 @@ main{margin:15px auto;padding:12px}
 <div id="clientArea" class="hidden">
 <h3>Que recherches-tu ?</h3>
 <p>Choisis une catégorie pour découvrir les professionnels disponibles.</p>
+
 <div class="services">
 <button class="service" onclick="openService('Coiffure')">💇 Coiffure</button>
 <button class="service" onclick="openService('Beauté')">💄 Beauté</button>
@@ -163,6 +180,7 @@ main{margin:15px auto;padding:12px}
 
 <div class="announcement">
 <h3 id="formTitle">Publier un service</h3>
+
 <input id="serviceName" placeholder="Nom de ton service">
 <textarea id="serviceText" placeholder="Décris ton service..."></textarea>
 
@@ -209,6 +227,7 @@ main{margin:15px auto;padding:12px}
 </section>
 
 <p id="message"></p>
+
 </main>
 
 <footer>
@@ -219,11 +238,14 @@ main{margin:15px auto;padding:12px}
 <script>
 const SUPABASE_URL="https://ekfyagvnnrljikejsxyp.supabase.co";
 const SUPABASE_KEY="sb_publishable_CX5ynUAkb00dw2tECzx1qg_h41HsjAz";
+
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let currentRole=null;
 let currentCategory=null;
 let editingServiceId=null;
+
+const validRoles=["particulier","prestataire"];
 
 function show(section){
 document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
@@ -236,11 +258,21 @@ document.getElementById("message").textContent=text;
 }
 
 async function saveProfile(user,full_name,phone,role){
+if(!validRoles.includes(role)){
+throw new Error("Rôle de compte invalide.");
+}
+
 const {error}=await db.from("profiles").upsert({
-user_id:user.id,full_name,phone,role
+user_id:user.id,
+full_name,
+phone,
+role
 },{onConflict:"user_id"});
+
 if(error)throw error;
 }
+
+/* INSCRIPTION */
 
 async function signup(){
 const full_name=document.getElementById("name").value.trim();
@@ -249,67 +281,152 @@ const email=document.getElementById("email").value.trim();
 const password=document.getElementById("password").value;
 const role=document.getElementById("role").value;
 
-if(!full_name||!phone||!email||!password)
+if(!full_name||!phone||!email||!password){
 return msg("Remplis tous les champs.");
+}
 
-if(password.length<6)
+if(password.length<6){
 return msg("Le mot de passe doit contenir au moins 6 caractères.");
+}
 
+if(!validRoles.includes(role)){
+return msg("Choisis un type de compte valide.");
+}
+
+const button=document.getElementById("signupButton");
+button.disabled=true;
+button.textContent="Création du compte...";
+
+try{
 const {data,error}=await db.auth.signUp({
-email,password,options:{data:{full_name,phone,role}}
+email,
+password,
+options:{
+data:{
+full_name:full_name,
+phone:phone,
+role:role
+}
+}
 });
 
-if(error)return msg(error.message);
-
-if(data.session){
-try{
-await saveProfile(data.user,full_name,phone,role);
-openDashboard(role,full_name);
-}catch(e){msg(e.message)}
+if(error){
+msg(error.message);
 return;
 }
-msg("Inscription réussie ! Vérifie tes e-mails puis connecte-toi.");
-show("login");
+
+/* Si Supabase fournit directement une session */
+if(data.session&&data.user){
+await saveProfile(data.user,full_name,phone,role);
+openDashboard(role,full_name);
+return;
 }
+
+/* Si l'adresse e-mail doit être vérifiée */
+msg("Compte créé ! Vérifie ton adresse e-mail puis connecte-toi. Ton choix de compte a été enregistré.");
+document.getElementById("loginEmail").value=email;
+show("login");
+
+}catch(error){
+msg("Erreur : "+error.message);
+}finally{
+button.disabled=false;
+button.textContent="Créer mon compte";
+}
+}
+
+/* CONNEXION */
 
 async function login(){
 const email=document.getElementById("loginEmail").value.trim();
 const password=document.getElementById("loginPassword").value;
 
-if(!email||!password)
+if(!email||!password){
 return msg("Remplis ton adresse e-mail et ton mot de passe.");
+}
 
-const {data,error}=await db.auth.signInWithPassword({email,password});
-if(error)return msg(error.message);
+const button=document.getElementById("loginButton");
+button.disabled=true;
+button.textContent="Connexion...";
+
+try{
+const {data,error}=await db.auth.signInWithPassword({
+email,
+password
+});
+
+if(error){
+msg(error.message);
+return;
+}
 
 const user=data.user;
 const metadata=user.user_metadata||{};
 
 let {data:profile,error:profileError}=await db
-.from("profiles").select("*").eq("user_id",user.id).maybeSingle();
+.from("profiles")
+.select("*")
+.eq("user_id",user.id)
+.maybeSingle();
 
-if(profileError)return msg(profileError.message);
-
-if(!profile){
-try{
-await saveProfile(user,metadata.full_name||"",metadata.phone||"",metadata.role||"particulier");
-profile={
-full_name:metadata.full_name||"Utilisateur",
-role:metadata.role||"particulier"
-};
-}catch(e){return msg(e.message)}
+if(profileError){
+msg("Erreur de récupération du profil : "+profileError.message);
+return;
 }
 
-openDashboard(profile.role,profile.full_name||"Utilisateur");
+/* Le rôle choisi lors de l'inscription est prioritaire.
+   Le profil Supabase sert de secours si les métadonnées sont absentes. */
+
+let role;
+
+if(validRoles.includes(metadata.role)){
+role=metadata.role;
+}else if(validRoles.includes(profile?.role)){
+role=profile.role;
+}else{
+role="particulier";
 }
+
+const fullName=metadata.full_name||profile?.full_name||"Utilisateur";
+const phone=metadata.phone||profile?.phone||"";
+
+/* Synchronisation du profil avec le rôle retenu */
+if(!profile||profile.role!==role||
+profile.full_name!==fullName||
+profile.phone!==phone){
+
+await saveProfile(user,fullName,phone,role);
+}
+
+openDashboard(role,fullName);
+
+}catch(error){
+msg("Erreur de connexion : "+error.message);
+}finally{
+button.disabled=false;
+button.textContent="Se connecter";
+}
+}
+
+/* ESPACES CLIENT ET PROFESSIONNEL */
 
 function openDashboard(role,name){
+if(!validRoles.includes(role)){
+role="particulier";
+}
+
 currentRole=role;
 editingServiceId=null;
 
 document.getElementById("welcome").textContent="Bienvenue "+name;
-document.getElementById("clientArea").classList.toggle("hidden",role!=="particulier");
-document.getElementById("proArea").classList.toggle("hidden",role!=="prestataire");
+
+document.getElementById("clientArea").classList.toggle(
+"hidden",role!=="particulier"
+);
+
+document.getElementById("proArea").classList.toggle(
+"hidden",role!=="prestataire"
+);
 
 document.getElementById("description").textContent=
 role==="particulier"
@@ -319,8 +436,12 @@ role==="particulier"
 resetServiceForm();
 show("dashboard");
 
-if(role==="prestataire")loadMyServices();
+if(role==="prestataire"){
+loadMyServices();
 }
+}
+
+/* FORMULAIRE DES ANNONCES */
 
 function resetServiceForm(){
 document.getElementById("serviceName").value="";
@@ -332,6 +453,7 @@ document.getElementById("servicePhone").value="";
 document.getElementById("formTitle").textContent="Publier un service";
 document.getElementById("publishButton").textContent="Publier mon service";
 document.getElementById("cancelEditButton").classList.add("hidden");
+
 editingServiceId=null;
 }
 
@@ -340,9 +462,12 @@ resetServiceForm();
 msg("Modification annulée.");
 }
 
+/* PUBLICATION ET MODIFICATION */
+
 async function publishService(){
-if(currentRole!=="prestataire")
+if(currentRole!=="prestataire"){
 return msg("Connecte-toi avec un compte professionnel.");
+}
 
 const title=document.getElementById("serviceName").value.trim();
 const description=document.getElementById("serviceText").value.trim();
@@ -350,16 +475,19 @@ const category=document.getElementById("serviceCategory").value;
 const priceValue=document.getElementById("servicePrice").value;
 const phone=document.getElementById("servicePhone").value.trim();
 
-if(!title||!description||!category)
+if(!title||!description||!category){
 return msg("Remplis le titre, la description et la catégorie.");
+}
 
-if(priceValue!==""&&(!Number.isFinite(Number(priceValue))||Number(priceValue)<0))
+if(priceValue!==""&&(!Number.isFinite(Number(priceValue))||Number(priceValue)<0)){
 return msg("Le prix indiqué est invalide.");
+}
 
 const {data:{user},error:userError}=await db.auth.getUser();
 
-if(userError||!user)
+if(userError||!user){
 return msg("Ta session a expiré. Reconnecte-toi.");
+}
 
 const serviceData={
 title,
@@ -369,42 +497,52 @@ price:priceValue===""?null:Number(priceValue),
 phone:phone||null
 };
 
-let error;
+try{
 
 if(editingServiceId){
-const result=await db.from("services")
+
+const {error}=await db.from("services")
 .update(serviceData)
 .eq("id",editingServiceId)
 .eq("user_id",user.id);
 
-error=result.error;
-
-if(error)return msg("Erreur de modification : "+error.message);
+if(error){
+return msg("Erreur de modification : "+error.message);
+}
 
 resetServiceForm();
 msg("Ton annonce a été modifiée avec succès !");
+
 }else{
-const result=await db.from("services").insert({
+
+const {error}=await db.from("services").insert({
 ...serviceData,
 user_id:user.id
 });
 
-error=result.error;
-
-if(error)return msg("Erreur de publication : "+error.message);
+if(error){
+return msg("Erreur de publication : "+error.message);
+}
 
 resetServiceForm();
 msg("Ton annonce a été publiée avec succès !");
 }
 
 await loadMyServices();
+
+}catch(error){
+msg("Erreur : "+error.message);
 }
+}
+
+/* MODIFIER UNE ANNONCE */
 
 async function editService(id){
 const {data:{user},error:userError}=await db.auth.getUser();
 
-if(userError||!user)
+if(userError||!user){
 return msg("Reconnecte-toi pour modifier cette annonce.");
+}
 
 const {data,error}=await db.from("services")
 .select("*")
@@ -412,7 +550,9 @@ const {data,error}=await db.from("services")
 .eq("user_id",user.id)
 .single();
 
-if(error)return msg("Impossible de charger cette annonce : "+error.message);
+if(error){
+return msg("Impossible de charger cette annonce : "+error.message);
+}
 
 document.getElementById("serviceName").value=data.title||"";
 document.getElementById("serviceText").value=data.description||"";
@@ -426,32 +566,46 @@ document.getElementById("formTitle").textContent="Modifier mon annonce";
 document.getElementById("publishButton").textContent="Enregistrer les modifications";
 document.getElementById("cancelEditButton").classList.remove("hidden");
 
-document.getElementById("proArea").scrollIntoView({behavior:"smooth"});
+document.getElementById("proArea").scrollIntoView({
+behavior:"smooth"
+});
+
 msg("Tu peux maintenant modifier ton annonce.");
 }
 
+/* SUPPRIMER UNE ANNONCE */
+
 async function deleteService(id){
-const confirmed=confirm("Veux-tu vraiment supprimer cette annonce ? Cette action est définitive.");
+const confirmed=confirm(
+"Veux-tu vraiment supprimer cette annonce ? Cette action est définitive."
+);
 
 if(!confirmed)return;
 
 const {data:{user},error:userError}=await db.auth.getUser();
 
-if(userError||!user)
+if(error||!user){
 return msg("Reconnecte-toi pour supprimer cette annonce.");
+}
 
-const {error}=await db.from("services")
+const {error:deleteError}=await db.from("services")
 .delete()
 .eq("id",id)
 .eq("user_id",user.id);
 
-if(error)return msg("Erreur de suppression : "+error.message);
+if(deleteError){
+return msg("Erreur de suppression : "+deleteError.message);
+}
 
-if(editingServiceId===id)resetServiceForm();
+if(editingServiceId===id){
+resetServiceForm();
+}
 
 msg("Ton annonce a été supprimée.");
 await loadMyServices();
 }
+
+/* AFFICHAGE DES ANNONCES */
 
 function createAnnouncement(service,showPhone=true,owner=false){
 const card=document.createElement("div");
@@ -474,6 +628,7 @@ price.className="price";
 price.textContent=service.price!==null&&service.price!==undefined
 ?Number(service.price).toLocaleString("fr-FR")+" €"
 :"Prix à convenir";
+
 card.appendChild(price);
 
 if(showPhone&&service.phone){
@@ -507,6 +662,8 @@ card.appendChild(actions);
 
 return card;
 }
+
+/* CHARGER MES ANNONCES */
 
 async function loadMyServices(){
 const container=document.getElementById("myServices");
@@ -542,11 +699,15 @@ container.appendChild(createAnnouncement(service,true,true));
 });
 }
 
+/* RECHERCHE PAR CATÉGORIE */
+
 async function openService(category){
 if(currentRole!=="particulier")return;
 
 currentCategory=category;
+
 document.getElementById("serviceTitle").textContent=category;
+
 document.getElementById("serviceDescription").textContent=
 "Découvre les professionnels proposant des services de "+category+".";
 
@@ -584,16 +745,7 @@ function backToServices(){
 show("dashboard");
 }
 
-async function logout(){
-const {error}=await db.auth.signOut();
-if(error)return msg(error.message);
+/* DÉCONNEXION */
 
-currentRole=null;
-currentCategory=null;
-resetServiceForm();
-show("home");
-msg("Déconnexion réussie.");
-}
-</script>
-</body>
-</html>
+async function logout(){
+const {error}=await db.auth.si
