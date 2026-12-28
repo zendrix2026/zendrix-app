@@ -55,6 +55,7 @@ color:white;font-size:15px;font-weight:bold;
 cursor:pointer;transition:.2s
 }
 button:hover{background:var(--dark)}
+button:disabled{opacity:.6;cursor:not-allowed}
 button.secondary,.back{background:var(--light);color:var(--dark)}
 button.secondary:hover,.back:hover{background:#e9ddfb}
 .hidden{display:none!important}
@@ -146,7 +147,7 @@ main{margin:15px auto;padding:12px}
 
 <section id="login" class="card hidden">
 <h2>Content de te revoir !</h2>
-<input id="loginEmail" type="email" placeholder="Adresse e-mail" autocomplete="email">
+<input id="loginEmail" type="email" placeholder="Adresse e-mail" autocomplete="username">
 <input id="loginPassword" type="password" placeholder="Mot de passe" autocomplete="current-password">
 <button id="loginButton" onclick="login()">Se connecter</button>
 <button class="secondary" onclick="show('home')">Retour</button>
@@ -237,9 +238,19 @@ main{margin:15px auto;padding:12px}
 
 <script>
 const SUPABASE_URL="https://ekfyagvnnrljikejsxyp.supabase.co";
-const SUPABASE_KEY="sb_publishable_CX5ynUAkb00dw2tECzx1qg_h41HsjAz";
+const SUPABASE_KEY="sb_publishable_CX5ynUAkb00dw2tECzx1qg_H41HsjAz";
 
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const db=window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY,
+{
+  auth:{
+    persistSession:true,
+    autoRefreshToken:true,
+    detectSessionInUrl:true
+  }
+}
+);
 
 let currentRole=null;
 let currentCategory=null;
@@ -277,7 +288,7 @@ if(error)throw error;
 async function signup(){
 const full_name=document.getElementById("name").value.trim();
 const phone=document.getElementById("phone").value.trim();
-const email=document.getElementById("email").value.trim();
+const email=document.getElementById("email").value.trim().toLowerCase();
 const password=document.getElementById("password").value;
 const role=document.getElementById("role").value;
 
@@ -298,37 +309,51 @@ button.disabled=true;
 button.textContent="Création du compte...";
 
 try{
+
+/* Fermer une ancienne session avant de commencer une inscription */
+const {error:signOutError}=await db.auth.signOut({scope:"local"});
+
+if(signOutError){
+throw signOutError;
+}
+
 const {data,error}=await db.auth.signUp({
 email,
 password,
 options:{
 data:{
-full_name:full_name,
-phone:phone,
-role:role
+full_name,
+phone,
+role
 }
 }
 });
 
 if(error){
-msg(error.message);
-return;
+throw error;
+}
+
+if(!data.user){
+throw new Error("La création du compte n'a pas abouti. Réessaie.");
 }
 
 /* Si Supabase fournit directement une session */
-if(data.session&&data.user){
+if(data.session){
 await saveProfile(data.user,full_name,phone,role);
 openDashboard(role,full_name);
+msg("Ton compte a été créé !");
 return;
 }
 
-/* Si l'adresse e-mail doit être vérifiée */
-msg("Compte créé ! Vérifie ton adresse e-mail puis connecte-toi. Ton choix de compte a été enregistré.");
+/* Vérification de l'adresse e-mail nécessaire */
 document.getElementById("loginEmail").value=email;
+document.getElementById("loginPassword").value="";
+
 show("login");
+msg("Compte créé ou vérification nécessaire. Consulte ta boîte mail, puis connecte-toi avec cette adresse et ton mot de passe.");
 
 }catch(error){
-msg("Erreur : "+error.message);
+msg("Erreur d'inscription : "+error.message);
 }finally{
 button.disabled=false;
 button.textContent="Créer mon compte";
@@ -338,7 +363,7 @@ button.textContent="Créer mon compte";
 /* CONNEXION */
 
 async function login(){
-const email=document.getElementById("loginEmail").value.trim();
+const email=document.getElementById("loginEmail").value.trim().toLowerCase();
 const password=document.getElementById("loginPassword").value;
 
 if(!email||!password){
@@ -350,55 +375,60 @@ button.disabled=true;
 button.textContent="Connexion...";
 
 try{
+
 const {data,error}=await db.auth.signInWithPassword({
 email,
 password
 });
 
 if(error){
-msg(error.message);
-return;
+throw error;
 }
 
 const user=data.user;
-const metadata=user.user_metadata||{};
 
-let {data:profile,error:profileError}=await db
+if(!user){
+throw new Error("Impossible de retrouver ton compte.");
+}
+
+/* Le profil existant est la référence principale pour le rôle */
+const {data:profile,error:profileError}=await db
 .from("profiles")
 .select("*")
 .eq("user_id",user.id)
 .maybeSingle();
 
 if(profileError){
-msg("Erreur de récupération du profil : "+profileError.message);
-return;
+throw new Error("Erreur de récupération du profil : "+profileError.message);
 }
 
-/* Le rôle choisi lors de l'inscription est prioritaire.
-   Le profil Supabase sert de secours si les métadonnées sont absentes. */
+const metadata=user.user_metadata||{};
 
 let role;
+let fullName;
+let phone;
 
-if(validRoles.includes(metadata.role)){
-role=metadata.role;
-}else if(validRoles.includes(profile?.role)){
+/* Un profil existant ne doit pas être remplacé par le choix d'une autre inscription */
+if(profile && validRoles.includes(profile.role)){
 role=profile.role;
-}else{
-role="particulier";
-}
+fullName=profile.full_name||metadata.full_name||"Utilisateur";
+phone=profile.phone||metadata.phone||"";
 
-const fullName=metadata.full_name||profile?.full_name||"Utilisateur";
-const phone=metadata.phone||profile?.phone||"";
+}else if(validRoles.includes(metadata.role)){
 
-/* Synchronisation du profil avec le rôle retenu */
-if(!profile||profile.role!==role||
-profile.full_name!==fullName||
-profile.phone!==phone){
+/* Profil absent : récupération des informations enregistrées à l'inscription */
+role=metadata.role;
+fullName=metadata.full_name||"Utilisateur";
+phone=metadata.phone||"";
 
 await saveProfile(user,fullName,phone,role);
+
+}else{
+throw new Error("Ton profil est incomplet. Contacte l'assistance Zendrix.");
 }
 
 openDashboard(role,fullName);
+msg("Connexion réussie !");
 
 }catch(error){
 msg("Erreur de connexion : "+error.message);
@@ -411,8 +441,10 @@ button.textContent="Se connecter";
 /* ESPACES CLIENT ET PROFESSIONNEL */
 
 function openDashboard(role,name){
+
 if(!validRoles.includes(role)){
-role="particulier";
+msg("Type de compte invalide. Reconnecte-toi.");
+return;
 }
 
 currentRole=role;
@@ -465,6 +497,7 @@ msg("Modification annulée.");
 /* PUBLICATION ET MODIFICATION */
 
 async function publishService(){
+
 if(currentRole!=="prestataire"){
 return msg("Connecte-toi avec un compte professionnel.");
 }
@@ -538,6 +571,11 @@ msg("Erreur : "+error.message);
 /* MODIFIER UNE ANNONCE */
 
 async function editService(id){
+
+if(currentRole!=="prestataire"){
+return msg("Seuls les prestataires peuvent modifier leurs annonces.");
+}
+
 const {data:{user},error:userError}=await db.auth.getUser();
 
 if(userError||!user){
@@ -576,6 +614,7 @@ msg("Tu peux maintenant modifier ton annonce.");
 /* SUPPRIMER UNE ANNONCE */
 
 async function deleteService(id){
+
 const confirmed=confirm(
 "Veux-tu vraiment supprimer cette annonce ? Cette action est définitive."
 );
@@ -608,6 +647,7 @@ await loadMyServices();
 /* AFFICHAGE DES ANNONCES */
 
 function createAnnouncement(service,showPhone=true,owner=false){
+
 const card=document.createElement("div");
 card.className="announcement";
 
@@ -639,10 +679,13 @@ card.appendChild(phone);
 
 const date=document.createElement("p");
 date.className="small";
-date.textContent="Publié le "+new Date(service.created_at).toLocaleDateString("fr-FR");
+date.textContent=service.created_at
+?"Publié le "+new Date(service.created_at).toLocaleDateString("fr-FR")
+:"Date non disponible";
 card.appendChild(date);
 
 if(owner){
+
 const actions=document.createElement("div");
 actions.className="actions";
 
@@ -666,6 +709,7 @@ return card;
 /* CHARGER MES ANNONCES */
 
 async function loadMyServices(){
+
 const container=document.getElementById("myServices");
 container.replaceChildren();
 
@@ -702,6 +746,7 @@ container.appendChild(createAnnouncement(service,true,true));
 /* RECHERCHE PAR CATÉGORIE */
 
 async function openService(category){
+
 if(currentRole!=="particulier")return;
 
 currentCategory=category;
@@ -709,43 +754,4 @@ currentCategory=category;
 document.getElementById("serviceTitle").textContent=category;
 
 document.getElementById("serviceDescription").textContent=
-"Découvre les professionnels proposant des services de "+category+".";
-
-show("serviceDetails");
-
-const container=document.getElementById("professionals");
-container.innerHTML='<p class="empty">Recherche des professionnels...</p>';
-
-const {data,error}=await db.from("services")
-.select("id,title,description,category,price,phone,created_at")
-.eq("category",category)
-.order("created_at",{ascending:false});
-
-container.replaceChildren();
-
-if(error){
-container.textContent="Erreur de chargement : "+error.message;
-return;
-}
-
-if(!data||data.length===0){
-const empty=document.createElement("p");
-empty.className="empty";
-empty.textContent="Aucun professionnel n'a encore publié d'annonce dans cette catégorie.";
-container.appendChild(empty);
-return;
-}
-
-data.forEach(service=>{
-container.appendChild(createAnnouncement(service));
-});
-}
-
-function backToServices(){
-show("dashboard");
-}
-
-/* DÉCONNEXION */
-
-async function logout(){
-const {error}=await db.auth.si
+"Découvre les professionnels proposa
