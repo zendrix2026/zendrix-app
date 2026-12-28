@@ -10,240 +10,92 @@
 
 <style>
 *{box-sizing:border-box}
-
 :root{
---purple:#7138c9;
---dark:#47218a;
---light:#f5f0ff;
---text:#29213b;
---muted:#766d86;
---border:#e7def5;
---white:#fff;
+--purple:#7138c9;--dark:#47218a;--light:#f5f0ff;
+--text:#29213b;--muted:#766d86;--border:#e7def5;
 }
-
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#f8f6fc;
-color:var(--text);
-}
-
+body{margin:0;font-family:Arial,sans-serif;background:#f8f6fc;color:var(--text)}
 header{
 background:linear-gradient(135deg,#47218a,#7138c9,#9664e8);
-color:white;
-padding:35px 20px;
-text-align:center;
-border-radius:0 0 28px 28px;
-box-shadow:0 5px 20px #47218a25;
+color:white;padding:35px 20px;text-align:center;
+border-radius:0 0 28px 28px;box-shadow:0 5px 20px #47218a25
 }
-
-header h1{
-margin:0;
-font-size:34px;
-letter-spacing:3px;
-}
-
-header p{
-margin:9px 0 0;
-opacity:.9;
-font-size:15px;
-}
-
-main{
-max-width:680px;
-margin:28px auto;
-padding:18px;
-}
-
+header h1{margin:0;font-size:34px;letter-spacing:3px}
+header p{margin:9px 0 0;opacity:.9;font-size:15px}
+main{max-width:680px;margin:28px auto;padding:18px}
 .card{
-background:white;
-padding:25px;
-border-radius:20px;
+background:white;padding:25px;border-radius:20px;
 box-shadow:0 5px 25px #34205b0c;
-border:1px solid #f0eafa;
-margin-bottom:20px;
+border:1px solid #f0eafa;margin-bottom:20px
 }
-
-h2,h3{
-color:var(--dark);
-}
-
-h2{
-font-size:23px;
-}
-
-h3{
-font-size:18px;
-}
-
-p{
-line-height:1.6;
-}
-
+h2,h3{color:var(--dark)}
+h2{font-size:23px}h3{font-size:18px}
+p{line-height:1.6}
 input,select,textarea{
-width:100%;
-padding:14px;
-margin:8px 0;
-border:1px solid var(--border);
-border-radius:11px;
-font-size:15px;
-font-family:Arial,sans-serif;
-background:#fdfcff;
-color:var(--text);
-outline:none;
+width:100%;padding:14px;margin:8px 0;
+border:1px solid var(--border);border-radius:11px;
+font-size:15px;font-family:Arial,sans-serif;
+background:#fdfcff;color:var(--text);outline:none
 }
-
 input:focus,select:focus,textarea:focus{
-border-color:var(--purple);
-box-shadow:0 0 0 3px #7138c91a;
+border-color:var(--purple);box-shadow:0 0 0 3px #7138c91a
 }
-
-textarea{
-min-height:110px;
-resize:vertical;
-}
-
+textarea{min-height:110px;resize:vertical}
 button{
-width:100%;
-padding:14px;
-margin-top:12px;
-border:0;
-border-radius:11px;
-background:var(--purple);
-color:white;
-font-size:15px;
-font-weight:bold;
-cursor:pointer;
-transition:.2s;
+width:100%;padding:14px;margin-top:12px;border:0;
+border-radius:11px;background:var(--purple);color:white;
+font-size:15px;font-weight:bold;cursor:pointer;transition:.2s
 }
-
-button:hover{
-background:var(--dark);
-}
-
-button.secondary,.back{
-background:var(--light);
-color:var(--dark);
-}
-
-button.secondary:hover,.back:hover{
-background:#e9ddfb;
-}
-
-.hidden{
-display:none!important;
-}
-
-.services{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:12px;
-}
-
+button:hover{background:var(--dark)}
+button.secondary,.back{background:var(--light);color:var(--dark)}
+button.secondary:hover,.back:hover{background:#e9ddfb}
+.hidden{display:none!important}
+.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .service{
-background:var(--light);
-color:var(--dark);
-border:1px solid var(--border);
-padding:20px 8px;
-border-radius:14px;
-cursor:pointer;
-font-size:14px;
-margin:0;
+background:var(--light);color:var(--dark);
+border:1px solid var(--border);padding:20px 8px;
+border-radius:14px;cursor:pointer;font-size:14px;margin:0
 }
-
-.service:hover{
-background:#eadcfb;
-border-color:var(--purple);
-transform:translateY(-2px);
-}
-
+.service:hover{background:#eadcfb;border-color:var(--purple);transform:translateY(-2px)}
 #message{
-margin-top:15px;
-color:var(--purple);
-text-align:center;
-overflow-wrap:anywhere;
-font-size:14px;
-font-weight:bold;
+margin-top:15px;color:var(--purple);text-align:center;
+overflow-wrap:anywhere;font-size:14px;font-weight:bold
 }
-
 .announcement{
-background:#faf8ff;
-border:1px solid var(--border);
-border-radius:14px;
-padding:17px;
-margin:12px 0;
+background:#faf8ff;border:1px solid var(--border);
+border-radius:14px;padding:17px;margin:12px 0
 }
-
-.announcement h4{
-color:var(--dark);
-margin:0 0 10px;
-font-size:18px;
-}
-
-.announcement p{
-overflow-wrap:anywhere;
-}
-
-.price{
-font-weight:bold;
-color:var(--purple);
-font-size:18px;
-}
-
-.empty{
-text-align:center;
-padding:20px;
-color:var(--muted);
-}
-
-.small{
-font-size:13px;
-color:var(--muted);
-}
-
+.announcement h4{color:var(--dark);margin:0 0 10px;font-size:18px}
+.announcement p{overflow-wrap:anywhere}
+.price{font-weight:bold;color:var(--purple);font-size:18px}
+.empty{text-align:center;padding:20px;color:var(--muted)}
+.small{font-size:13px;color:var(--muted)}
 label{
-display:block;
-font-size:14px;
-font-weight:bold;
-color:var(--dark);
-margin-top:12px;
+display:block;font-size:14px;font-weight:bold;
+color:var(--dark);margin-top:12px
 }
-
-footer{
-text-align:center;
-padding:20px;
-color:var(--muted);
-font-size:13px;
-}
-
+footer{text-align:center;padding:20px;color:var(--muted);font-size:13px}
+.actions{display:flex;gap:10px;margin-top:12px}
+.actions button{margin:0;flex:1}
+.edit-btn{background:#eee5ff;color:#47218a}
+.edit-btn:hover{background:#dfd0fa}
+.delete-btn{background:#fff0f0;color:#b42318}
+.delete-btn:hover{background:#fbdada}
+.cancel-btn{background:#eee;color:#444}
 @media(max-width:480px){
-header{
-padding:28px 15px;
-}
-header h1{
-font-size:29px;
-}
-main{
-margin:15px auto;
-padding:12px;
-}
-.card{
-padding:19px;
-border-radius:16px;
-}
-.services{
-gap:9px;
-}
-.service{
-padding:17px 5px;
-font-size:13px;
-}
+header{padding:28px 15px}
+header h1{font-size:29px}
+main{margin:15px auto;padding:12px}
+.card{padding:19px;border-radius:16px}
+.services{gap:9px}
+.service{padding:17px 5px;font-size:13px}
+.actions{gap:7px}
+.actions button{padding:12px 5px;font-size:13px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
 <h1>ZENDRIX</h1>
 <p>Des idées, des services, des solutions.</p>
@@ -261,7 +113,6 @@ font-size:13px;
 <section id="signup" class="card hidden">
 <h2>Créer un compte</h2>
 <p>Rejoins la communauté Zendrix.</p>
-
 <input id="name" placeholder="Ton nom complet">
 <input id="phone" type="tel" placeholder="Ton numéro de téléphone">
 <input id="email" type="email" placeholder="Ton adresse e-mail">
@@ -292,7 +143,6 @@ font-size:13px;
 <div id="clientArea" class="hidden">
 <h3>Que recherches-tu ?</h3>
 <p>Choisis une catégorie pour découvrir les professionnels disponibles.</p>
-
 <div class="services">
 <button class="service" onclick="openService('Coiffure')">💇 Coiffure</button>
 <button class="service" onclick="openService('Beauté')">💄 Beauté</button>
@@ -312,10 +162,8 @@ font-size:13px;
 <p>Présente tes services et trouve de nouveaux clients.</p>
 
 <div class="announcement">
-<h3>Publier un service</h3>
-
+<h3 id="formTitle">Publier un service</h3>
 <input id="serviceName" placeholder="Nom de ton service">
-
 <textarea id="serviceText" placeholder="Décris ton service..."></textarea>
 
 <label>Catégorie</label>
@@ -336,7 +184,8 @@ font-size:13px;
 <input id="servicePrice" type="number" min="0" step="0.01" placeholder="Prix en euros (€)">
 <input id="servicePhone" type="tel" placeholder="Téléphone de contact (facultatif)">
 
-<button onclick="publishService()">Publier mon service</button>
+<button id="publishButton" onclick="publishService()">Publier mon service</button>
+<button id="cancelEditButton" class="cancel-btn hidden" onclick="cancelEdit()">Annuler la modification</button>
 </div>
 
 <h3>Mes annonces</h3>
@@ -360,7 +209,6 @@ font-size:13px;
 </section>
 
 <p id="message"></p>
-
 </main>
 
 <footer>
@@ -369,13 +217,13 @@ font-size:13px;
 </footer>
 
 <script>
-const SUPABASE_URL = "https://ekfyagvnnrljikejsxyp.supabase.co";
-const SUPABASE_KEY = "sb_publishable_CX5ynUAkb00dw2tECzx1qg_h41HsjAz";
+const SUPABASE_URL="https://ekfyagvnnrljikejsxyp.supabase.co";
+const SUPABASE_KEY="sb_publishable_CX5ynUAkb00dw2tECzx1qg_h41HsjAz";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
-let currentRole = null;
-let currentCategory = null;
+let currentRole=null;
+let currentCategory=null;
+let editingServiceId=null;
 
 function show(section){
 document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
@@ -389,12 +237,8 @@ document.getElementById("message").textContent=text;
 
 async function saveProfile(user,full_name,phone,role){
 const {error}=await db.from("profiles").upsert({
-user_id:user.id,
-full_name,
-phone,
-role
+user_id:user.id,full_name,phone,role
 },{onConflict:"user_id"});
-
 if(error)throw error;
 }
 
@@ -412,9 +256,7 @@ if(password.length<6)
 return msg("Le mot de passe doit contenir au moins 6 caractères.");
 
 const {data,error}=await db.auth.signUp({
-email,
-password,
-options:{data:{full_name,phone,role}}
+email,password,options:{data:{full_name,phone,role}}
 });
 
 if(error)return msg(error.message);
@@ -423,12 +265,9 @@ if(data.session){
 try{
 await saveProfile(data.user,full_name,phone,role);
 openDashboard(role,full_name);
-}catch(e){
-msg(e.message);
-}
+}catch(e){msg(e.message)}
 return;
 }
-
 msg("Inscription réussie ! Vérifie tes e-mails puis connecte-toi.");
 show("login");
 }
@@ -441,37 +280,24 @@ if(!email||!password)
 return msg("Remplis ton adresse e-mail et ton mot de passe.");
 
 const {data,error}=await db.auth.signInWithPassword({email,password});
-
 if(error)return msg(error.message);
 
 const user=data.user;
 const metadata=user.user_metadata||{};
 
 let {data:profile,error:profileError}=await db
-.from("profiles")
-.select("*")
-.eq("user_id",user.id)
-.maybeSingle();
+.from("profiles").select("*").eq("user_id",user.id).maybeSingle();
 
 if(profileError)return msg(profileError.message);
 
 if(!profile){
 try{
-await saveProfile(
-user,
-metadata.full_name||"",
-metadata.phone||"",
-metadata.role||"particulier"
-);
-
+await saveProfile(user,metadata.full_name||"",metadata.phone||"",metadata.role||"particulier");
 profile={
 full_name:metadata.full_name||"Utilisateur",
 role:metadata.role||"particulier"
 };
-
-}catch(e){
-return msg(e.message);
-}
+}catch(e){return msg(e.message)}
 }
 
 openDashboard(profile.role,profile.full_name||"Utilisateur");
@@ -479,9 +305,9 @@ openDashboard(profile.role,profile.full_name||"Utilisateur");
 
 function openDashboard(role,name){
 currentRole=role;
+editingServiceId=null;
 
 document.getElementById("welcome").textContent="Bienvenue "+name;
-
 document.getElementById("clientArea").classList.toggle("hidden",role!=="particulier");
 document.getElementById("proArea").classList.toggle("hidden",role!=="prestataire");
 
@@ -490,9 +316,28 @@ role==="particulier"
 ?"Trouve facilement les professionnels dont tu as besoin."
 :"Développe ton activité avec Zendrix.";
 
+resetServiceForm();
 show("dashboard");
 
 if(role==="prestataire")loadMyServices();
+}
+
+function resetServiceForm(){
+document.getElementById("serviceName").value="";
+document.getElementById("serviceText").value="";
+document.getElementById("serviceCategory").value="";
+document.getElementById("servicePrice").value="";
+document.getElementById("servicePhone").value="";
+
+document.getElementById("formTitle").textContent="Publier un service";
+document.getElementById("publishButton").textContent="Publier mon service";
+document.getElementById("cancelEditButton").classList.add("hidden");
+editingServiceId=null;
+}
+
+function cancelEdit(){
+resetServiceForm();
+msg("Modification annulée.");
 }
 
 async function publishService(){
@@ -508,39 +353,107 @@ const phone=document.getElementById("servicePhone").value.trim();
 if(!title||!description||!category)
 return msg("Remplis le titre, la description et la catégorie.");
 
-if(priceValue!==""&&Number(priceValue)<0)
-return msg("Le prix ne peut pas être négatif.");
+if(priceValue!==""&&(!Number.isFinite(Number(priceValue))||Number(priceValue)<0))
+return msg("Le prix indiqué est invalide.");
 
 const {data:{user},error:userError}=await db.auth.getUser();
 
 if(userError||!user)
 return msg("Ta session a expiré. Reconnecte-toi.");
 
-const {error}=await db.from("services").insert({
-user_id:user.id,
-title:title,
-description:description,
-category:category,
+const serviceData={
+title,
+description,
+category,
 price:priceValue===""?null:Number(priceValue),
 phone:phone||null
+};
+
+let error;
+
+if(editingServiceId){
+const result=await db.from("services")
+.update(serviceData)
+.eq("id",editingServiceId)
+.eq("user_id",user.id);
+
+error=result.error;
+
+if(error)return msg("Erreur de modification : "+error.message);
+
+resetServiceForm();
+msg("Ton annonce a été modifiée avec succès !");
+}else{
+const result=await db.from("services").insert({
+...serviceData,
+user_id:user.id
 });
 
-if(error){
-return msg("Erreur de publication : "+error.message);
-}
+error=result.error;
 
-document.getElementById("serviceName").value="";
-document.getElementById("serviceText").value="";
-document.getElementById("serviceCategory").value="";
-document.getElementById("servicePrice").value="";
-document.getElementById("servicePhone").value="";
+if(error)return msg("Erreur de publication : "+error.message);
 
+resetServiceForm();
 msg("Ton annonce a été publiée avec succès !");
+}
 
 await loadMyServices();
 }
 
-function createAnnouncement(service,showPhone=true){
+async function editService(id){
+const {data:{user},error:userError}=await db.auth.getUser();
+
+if(userError||!user)
+return msg("Reconnecte-toi pour modifier cette annonce.");
+
+const {data,error}=await db.from("services")
+.select("*")
+.eq("id",id)
+.eq("user_id",user.id)
+.single();
+
+if(error)return msg("Impossible de charger cette annonce : "+error.message);
+
+document.getElementById("serviceName").value=data.title||"";
+document.getElementById("serviceText").value=data.description||"";
+document.getElementById("serviceCategory").value=data.category||"";
+document.getElementById("servicePrice").value=data.price??"";
+document.getElementById("servicePhone").value=data.phone||"";
+
+editingServiceId=id;
+
+document.getElementById("formTitle").textContent="Modifier mon annonce";
+document.getElementById("publishButton").textContent="Enregistrer les modifications";
+document.getElementById("cancelEditButton").classList.remove("hidden");
+
+document.getElementById("proArea").scrollIntoView({behavior:"smooth"});
+msg("Tu peux maintenant modifier ton annonce.");
+}
+
+async function deleteService(id){
+const confirmed=confirm("Veux-tu vraiment supprimer cette annonce ? Cette action est définitive.");
+
+if(!confirmed)return;
+
+const {data:{user},error:userError}=await db.auth.getUser();
+
+if(userError||!user)
+return msg("Reconnecte-toi pour supprimer cette annonce.");
+
+const {error}=await db.from("services")
+.delete()
+.eq("id",id)
+.eq("user_id",user.id);
+
+if(error)return msg("Erreur de suppression : "+error.message);
+
+if(editingServiceId===id)resetServiceForm();
+
+msg("Ton annonce a été supprimée.");
+await loadMyServices();
+}
+
+function createAnnouncement(service,showPhone=true,owner=false){
 const card=document.createElement("div");
 card.className="announcement";
 
@@ -561,7 +474,6 @@ price.className="price";
 price.textContent=service.price!==null&&service.price!==undefined
 ?Number(service.price).toLocaleString("fr-FR")+" €"
 :"Prix à convenir";
-
 card.appendChild(price);
 
 if(showPhone&&service.phone){
@@ -574,6 +486,24 @@ const date=document.createElement("p");
 date.className="small";
 date.textContent="Publié le "+new Date(service.created_at).toLocaleDateString("fr-FR");
 card.appendChild(date);
+
+if(owner){
+const actions=document.createElement("div");
+actions.className="actions";
+
+const edit=document.createElement("button");
+edit.className="edit-btn";
+edit.textContent="✏️ Modifier";
+edit.onclick=()=>editService(service.id);
+
+const remove=document.createElement("button");
+remove.className="delete-btn";
+remove.textContent="🗑️ Supprimer";
+remove.onclick=()=>deleteService(service.id);
+
+actions.append(edit,remove);
+card.appendChild(actions);
+}
 
 return card;
 }
@@ -589,8 +519,7 @@ container.textContent="Reconnecte-toi pour voir tes annonces.";
 return;
 }
 
-const {data,error}=await db
-.from("services")
+const {data,error}=await db.from("services")
 .select("*")
 .eq("user_id",user.id)
 .order("created_at",{ascending:false});
@@ -601,12 +530,15 @@ return;
 }
 
 if(!data||data.length===0){
-container.innerHTML='<p class="empty">Tu n’as pas encore publié d’annonce.</p>';
+const empty=document.createElement("p");
+empty.className="empty";
+empty.textContent="Tu n’as pas encore publié d’annonce.";
+container.appendChild(empty);
 return;
 }
 
 data.forEach(service=>{
-container.appendChild(createAnnouncement(service));
+container.appendChild(createAnnouncement(service,true,true));
 });
 }
 
@@ -614,9 +546,7 @@ async function openService(category){
 if(currentRole!=="particulier")return;
 
 currentCategory=category;
-
 document.getElementById("serviceTitle").textContent=category;
-
 document.getElementById("serviceDescription").textContent=
 "Découvre les professionnels proposant des services de "+category+".";
 
@@ -625,8 +555,7 @@ show("serviceDetails");
 const container=document.getElementById("professionals");
 container.innerHTML='<p class="empty">Recherche des professionnels...</p>';
 
-const {data,error}=await db
-.from("services")
+const {data,error}=await db.from("services")
 .select("id,title,description,category,price,phone,created_at")
 .eq("category",category)
 .order("created_at",{ascending:false});
@@ -657,17 +586,14 @@ show("dashboard");
 
 async function logout(){
 const {error}=await db.auth.signOut();
-
 if(error)return msg(error.message);
 
 currentRole=null;
 currentCategory=null;
-
+resetServiceForm();
 show("home");
 msg("Déconnexion réussie.");
 }
 </script>
-
 </body>
 </html>
-
