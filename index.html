@@ -3,113 +3,45 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#7138c9">
 <title>ZENDRIX - Plateforme multiservices</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 *{box-sizing:border-box}
-:root{
---purple:#7138c9;
---dark:#47218a;
---light:#f5f0ff;
---text:#29213b;
---muted:#766d86;
---border:#e7def5;
-}
+:root{--purple:#7138c9;--dark:#47218a;--light:#f5f0ff;--text:#29213b;--border:#e7def5}
 body{margin:0;font-family:Arial,sans-serif;background:#f8f6fc;color:var(--text)}
-header{
-background:linear-gradient(135deg,#47218a,#7138c9,#9664e8);
-color:white;padding:35px 20px;text-align:center;
-border-radius:0 0 28px 28px;
-box-shadow:0 5px 20px #47218a25
-}
-header h1{margin:0;font-size:34px;letter-spacing:3px}
-header p{margin:9px 0 0;opacity:.9;font-size:15px}
-main{max-width:680px;margin:28px auto;padding:18px}
-.card{
-background:white;padding:25px;border-radius:20px;
-box-shadow:0 5px 25px #34205b0c;
-border:1px solid #f0eafa;margin-bottom:20px
-}
-h2,h3{color:var(--dark)}
-h2{font-size:23px}
-h3{font-size:18px}
-p{line-height:1.6}
-input,select,textarea{
-width:100%;padding:14px;margin:8px 0;
-border:1px solid var(--border);border-radius:11px;
-font-size:15px;font-family:Arial,sans-serif;
-background:#fdfcff;color:var(--text);outline:none
-}
-input:focus,select:focus,textarea:focus{
-border-color:var(--purple);
-box-shadow:0 0 0 3px #7138c91a
-}
-textarea{min-height:110px;resize:vertical}
-button{
-width:100%;padding:14px;margin-top:12px;
-border:0;border-radius:11px;background:var(--purple);
-color:white;font-size:15px;font-weight:bold;
-cursor:pointer;transition:.2s
-}
+header{background:linear-gradient(135deg,#47218a,#7138c9,#9664e8);color:white;padding:30px 15px;text-align:center;border-radius:0 0 25px 25px}
+header h1{margin:0;font-size:32px;letter-spacing:3px}
+header p{margin-bottom:0}
+main{max-width:680px;margin:25px auto;padding:15px}
+.card{background:white;padding:23px;border-radius:18px;border:1px solid #f0eafa;margin-bottom:18px;box-shadow:0 5px 25px #34205b0c}
+h2,h3,h4{color:var(--dark)}
+input,select,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid var(--border);border-radius:10px;font-size:15px;background:#fdfcff;color:var(--text)}
+textarea{min-height:100px;resize:vertical}
+button{width:100%;padding:13px;margin-top:10px;border:0;border-radius:10px;background:var(--purple);color:white;font-size:15px;font-weight:bold;cursor:pointer}
 button:hover{background:var(--dark)}
-button:disabled{opacity:.6;cursor:not-allowed}
-button.secondary,.back{background:var(--light);color:var(--dark)}
-button.secondary:hover,.back:hover{background:#e9ddfb}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary,.back{background:var(--light);color:var(--dark)}
 .hidden{display:none!important}
-.services{
-display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px
-}
-.service{
-background:var(--light);color:var(--dark);
-border:1px solid var(--border);padding:20px 8px;
-border-radius:14px;cursor:pointer;font-size:14px;margin:0
-}
-.service:hover{
-background:#eadcfb;border-color:var(--purple);
-transform:translateY(-2px)
-}
-#message{
-margin-top:15px;color:var(--purple);
-text-align:center;overflow-wrap:anywhere;
-font-size:14px;font-weight:bold
-}
-.announcement{
-background:#faf8ff;border:1px solid var(--border);
-border-radius:14px;padding:17px;margin:12px 0
-}
-.announcement h4{color:var(--dark);margin:0 0 10px;font-size:18px}
-.announcement p{overflow-wrap:anywhere}
+label{display:block;color:var(--dark);font-weight:bold;margin-top:12px}
+.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.service{background:var(--light);color:var(--dark);border:1px solid var(--border);margin:0;padding:17px 5px}
+#message{text-align:center;color:var(--purple);font-weight:bold;overflow-wrap:anywhere}
+.announcement{background:#faf8ff;border:1px solid var(--border);border-radius:12px;padding:15px;margin:12px 0}
+.announcement h4{margin:0 0 8px}
 .price{font-weight:bold;color:var(--purple);font-size:18px}
-.empty{text-align:center;padding:20px;color:var(--muted)}
-.small{font-size:13px;color:var(--muted)}
-label{
-display:block;font-size:14px;font-weight:bold;
-color:var(--dark);margin-top:12px
-}
-footer{text-align:center;padding:20px;color:var(--muted);font-size:13px}
-.actions{display:flex;gap:10px;margin-top:12px}
-.actions button{margin:0;flex:1}
-.edit-btn{background:#eee5ff;color:#47218a}
-.edit-btn:hover{background:#dfd0fa}
+.small{font-size:13px;color:#766d86}
+.empty{text-align:center;padding:18px;color:#766d86}
+.actions{display:flex;gap:8px}
+.actions button{flex:1}
+.edit-btn{background:#eee5ff;color:var(--dark)}
 .delete-btn{background:#fff0f0;color:#b42318}
-.delete-btn:hover{background:#fbdada}
 .cancel-btn{background:#eee;color:#444}
-@media(max-width:480px){
-header{padding:28px 15px}
-header h1{font-size:29px}
-main{margin:15px auto;padding:12px}
-.card{padding:19px;border-radius:16px}
-.services{gap:9px}
-.service{padding:17px 5px;font-size:13px}
-.actions{gap:7px}
-.actions button{padding:12px 5px;font-size:13px}
-}
+footer{text-align:center;padding:20px;color:#766d86;font-size:13px}
+@media(max-width:480px){main{padding:10px;margin:12px auto}.card{padding:17px}.services{gap:8px}.service{font-size:13px}}
 </style>
 </head>
-
 <body>
 
 <header>
@@ -129,18 +61,15 @@ main{margin:15px auto;padding:12px}
 <section id="signup" class="card hidden">
 <h2>Créer un compte</h2>
 <p>Rejoins la communauté Zendrix.</p>
-
 <input id="name" placeholder="Ton nom complet" autocomplete="name">
 <input id="phone" type="tel" placeholder="Ton numéro de téléphone" autocomplete="tel">
 <input id="email" type="email" placeholder="Ton adresse e-mail" autocomplete="email">
 <input id="password" type="password" placeholder="Choisis un mot de passe" autocomplete="new-password">
-
 <label>Comment souhaites-tu utiliser Zendrix ?</label>
 <select id="role">
 <option value="particulier">Je cherche un service</option>
 <option value="prestataire">Je propose des services</option>
 </select>
-
 <button id="signupButton" onclick="signup()">Créer mon compte</button>
 <button class="secondary" onclick="show('home')">Retour</button>
 </section>
@@ -160,7 +89,6 @@ main{margin:15px auto;padding:12px}
 <div id="clientArea" class="hidden">
 <h3>Que recherches-tu ?</h3>
 <p>Choisis une catégorie pour découvrir les professionnels disponibles.</p>
-
 <div class="services">
 <button class="service" onclick="openService('Coiffure')">💇 Coiffure</button>
 <button class="service" onclick="openService('Beauté')">💄 Beauté</button>
@@ -178,41 +106,27 @@ main{margin:15px auto;padding:12px}
 <div id="proArea" class="hidden">
 <h3>Mon espace professionnel</h3>
 <p>Présente tes services et trouve de nouveaux clients.</p>
-
 <div class="announcement">
 <h3 id="formTitle">Publier un service</h3>
-
 <input id="serviceName" placeholder="Nom de ton service">
 <textarea id="serviceText" placeholder="Décris ton service..."></textarea>
-
 <label>Catégorie</label>
 <select id="serviceCategory">
 <option value="">Choisir une catégorie</option>
-<option>Coiffure</option>
-<option>Beauté</option>
-<option>Plomberie</option>
-<option>Électricité</option>
-<option>Ménage</option>
-<option>Photographie</option>
-<option>Informatique</option>
-<option>Déménagement</option>
-<option>Jardinage</option>
-<option>Cours particuliers</option>
+<option>Coiffure</option><option>Beauté</option>
+<option>Plomberie</option><option>Électricité</option>
+<option>Ménage</option><option>Photographie</option>
+<option>Informatique</option><option>Déménagement</option>
+<option>Jardinage</option><option>Cours particuliers</option>
 </select>
-
 <input id="servicePrice" type="number" min="0" step="0.01" placeholder="Prix en euros (€)">
 <input id="servicePhone" type="tel" placeholder="Téléphone de contact (facultatif)">
-
 <button id="publishButton" onclick="publishService()">Publier mon service</button>
 <button id="cancelEditButton" class="cancel-btn hidden" onclick="cancelEdit()">Annuler la modification</button>
 </div>
-
 <h3>Mes annonces</h3>
-<div id="myServices">
-<p class="empty">Chargement de tes annonces...</p>
+<div id="myServices"><p class="empty">Chargement...</p></div>
 </div>
-</div>
-
 <button onclick="logout()">Se déconnecter</button>
 </section>
 
@@ -220,15 +134,12 @@ main{margin:15px auto;padding:12px}
 <h2 id="serviceTitle"></h2>
 <p id="serviceDescription"></p>
 <h3>Professionnels disponibles</h3>
-<div id="professionals">
-<p class="empty">Chargement des annonces...</p>
-</div>
+<div id="professionals"></div>
 <button class="back" onclick="backToServices()">← Retour aux services</button>
 <button class="secondary" onclick="logout()">Se déconnecter</button>
 </section>
 
 <p id="message"></p>
-
 </main>
 
 <footer>
@@ -237,30 +148,21 @@ main{margin:15px auto;padding:12px}
 </footer>
 
 <script>
+"use strict";
+
 const SUPABASE_URL="https://ekfyagvnnrljikejsxyp.supabase.co";
 const SUPABASE_KEY="sb_publishable_CX5ynUAkb00dw2tECzx1qg_H41HsjAz";
 
-const db=window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY,
-{
-  auth:{
-    persistSession:true,
-    autoRefreshToken:true,
-    detectSessionInUrl:true
-  }
-}
-);
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let currentRole=null;
-let currentCategory=null;
 let editingServiceId=null;
 
 const validRoles=["particulier","prestataire"];
 
-function show(section){
+function show(id){
 document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
-document.getElementById(section).classList.remove("hidden");
+document.getElementById(id).classList.remove("hidden");
 document.getElementById("message").textContent="";
 }
 
@@ -268,90 +170,52 @@ function msg(text){
 document.getElementById("message").textContent=text;
 }
 
-async function saveProfile(user,full_name,phone,role){
-if(!validRoles.includes(role)){
-throw new Error("Rôle de compte invalide.");
-}
-
+async function saveProfile(user,name,phone,role){
+if(!validRoles.includes(role)) throw new Error("Rôle invalide.");
 const {error}=await db.from("profiles").upsert({
 user_id:user.id,
-full_name,
-phone,
-role
+full_name:name,
+phone:phone,
+role:role
 },{onConflict:"user_id"});
-
-if(error)throw error;
+if(error) throw error;
 }
 
 /* INSCRIPTION */
 
 async function signup(){
-const full_name=document.getElementById("name").value.trim();
+const name=document.getElementById("name").value.trim();
 const phone=document.getElementById("phone").value.trim();
 const email=document.getElementById("email").value.trim().toLowerCase();
 const password=document.getElementById("password").value;
 const role=document.getElementById("role").value;
 
-if(!full_name||!phone||!email||!password){
-return msg("Remplis tous les champs.");
-}
-
-if(password.length<6){
-return msg("Le mot de passe doit contenir au moins 6 caractères.");
-}
-
-if(!validRoles.includes(role)){
-return msg("Choisis un type de compte valide.");
-}
+if(!name||!phone||!email||!password) return msg("Remplis tous les champs.");
+if(password.length<6) return msg("Le mot de passe doit contenir au moins 6 caractères.");
+if(!validRoles.includes(role)) return msg("Choisis un type de compte valide.");
 
 const button=document.getElementById("signupButton");
 button.disabled=true;
 button.textContent="Création du compte...";
 
 try{
-
-/* Fermer une ancienne session avant de commencer une inscription */
-const {error:signOutError}=await db.auth.signOut({scope:"local"});
-
-if(signOutError){
-throw signOutError;
-}
-
 const {data,error}=await db.auth.signUp({
-email,
-password,
-options:{
-data:{
-full_name,
-phone,
-role
-}
-}
+email,password,
+options:{data:{full_name:name,phone:phone,role:role}}
 });
+if(error) throw error;
+if(!data.user) throw new Error("La création du compte n'a pas abouti.");
 
-if(error){
-throw error;
-}
-
-if(!data.user){
-throw new Error("La création du compte n'a pas abouti. Réessaie.");
-}
-
-/* Si Supabase fournit directement une session */
 if(data.session){
-await saveProfile(data.user,full_name,phone,role);
-openDashboard(role,full_name);
+await saveProfile(data.user,name,phone,role);
+openDashboard(role,name);
 msg("Ton compte a été créé !");
-return;
-}
-
-/* Vérification de l'adresse e-mail nécessaire */
+}else{
 document.getElementById("loginEmail").value=email;
 document.getElementById("loginPassword").value="";
-
 show("login");
-msg("Compte créé ou vérification nécessaire. Consulte ta boîte mail, puis connecte-toi avec cette adresse et ton mot de passe.");
-
+msg("Compte créé. Vérifie ton adresse e-mail, puis connecte-toi.");
+}
 }catch(error){
 msg("Erreur d'inscription : "+error.message);
 }finally{
@@ -365,71 +229,42 @@ button.textContent="Créer mon compte";
 async function login(){
 const email=document.getElementById("loginEmail").value.trim().toLowerCase();
 const password=document.getElementById("loginPassword").value;
-
-if(!email||!password){
-return msg("Remplis ton adresse e-mail et ton mot de passe.");
-}
+if(!email||!password) return msg("Remplis ton adresse e-mail et ton mot de passe.");
 
 const button=document.getElementById("loginButton");
 button.disabled=true;
 button.textContent="Connexion...";
 
 try{
-
-const {data,error}=await db.auth.signInWithPassword({
-email,
-password
-});
-
-if(error){
-throw error;
-}
+const {data,error}=await db.auth.signInWithPassword({email,password});
+if(error) throw error;
+if(!data.user) throw new Error("Compte introuvable.");
 
 const user=data.user;
-
-if(!user){
-throw new Error("Impossible de retrouver ton compte.");
-}
-
-/* Le profil existant est la référence principale pour le rôle */
-const {data:profile,error:profileError}=await db
-.from("profiles")
-.select("*")
-.eq("user_id",user.id)
-.maybeSingle();
-
-if(profileError){
-throw new Error("Erreur de récupération du profil : "+profileError.message);
-}
-
 const metadata=user.user_metadata||{};
 
-let role;
-let fullName;
-let phone;
+const {data:profile,error:profileError}=await db.from("profiles")
+.select("*").eq("user_id",user.id).maybeSingle();
 
-/* Un profil existant ne doit pas être remplacé par le choix d'une autre inscription */
+if(profileError) throw profileError;
+
+let role,name,phone;
+
 if(profile && validRoles.includes(profile.role)){
 role=profile.role;
-fullName=profile.full_name||metadata.full_name||"Utilisateur";
+name=profile.full_name||metadata.full_name||"Utilisateur";
 phone=profile.phone||metadata.phone||"";
-
 }else if(validRoles.includes(metadata.role)){
-
-/* Profil absent : récupération des informations enregistrées à l'inscription */
 role=metadata.role;
-fullName=metadata.full_name||"Utilisateur";
+name=metadata.full_name||"Utilisateur";
 phone=metadata.phone||"";
-
-await saveProfile(user,fullName,phone,role);
-
+await saveProfile(user,name,phone,role);
 }else{
 throw new Error("Ton profil est incomplet. Contacte l'assistance Zendrix.");
 }
 
-openDashboard(role,fullName);
+openDashboard(role,name);
 msg("Connexion réussie !");
-
 }catch(error){
 msg("Erreur de connexion : "+error.message);
 }finally{
@@ -438,54 +273,33 @@ button.textContent="Se connecter";
 }
 }
 
-/* ESPACES CLIENT ET PROFESSIONNEL */
+/* TABLEAU DE BORD */
 
 function openDashboard(role,name){
-
-if(!validRoles.includes(role)){
-msg("Type de compte invalide. Reconnecte-toi.");
-return;
-}
-
+if(!validRoles.includes(role)) return msg("Rôle de compte invalide.");
 currentRole=role;
-editingServiceId=null;
+resetServiceForm();
 
 document.getElementById("welcome").textContent="Bienvenue "+name;
-
-document.getElementById("clientArea").classList.toggle(
-"hidden",role!=="particulier"
-);
-
-document.getElementById("proArea").classList.toggle(
-"hidden",role!=="prestataire"
-);
-
-document.getElementById("description").textContent=
-role==="particulier"
+document.getElementById("clientArea").classList.toggle("hidden",role!=="particulier");
+document.getElementById("proArea").classList.toggle("hidden",role!=="prestataire");
+document.getElementById("description").textContent=role==="particulier"
 ?"Trouve facilement les professionnels dont tu as besoin."
 :"Développe ton activité avec Zendrix.";
 
-resetServiceForm();
 show("dashboard");
-
-if(role==="prestataire"){
-loadMyServices();
-}
+if(role==="prestataire") loadMyServices();
 }
 
-/* FORMULAIRE DES ANNONCES */
+/* FORMULAIRE */
 
 function resetServiceForm(){
-document.getElementById("serviceName").value="";
-document.getElementById("serviceText").value="";
-document.getElementById("serviceCategory").value="";
-document.getElementById("servicePrice").value="";
-document.getElementById("servicePhone").value="";
-
+["serviceName","serviceText","serviceCategory","servicePrice","servicePhone"].forEach(id=>{
+document.getElementById(id).value="";
+});
 document.getElementById("formTitle").textContent="Publier un service";
 document.getElementById("publishButton").textContent="Publier mon service";
 document.getElementById("cancelEditButton").classList.add("hidden");
-
 editingServiceId=null;
 }
 
@@ -494,13 +308,10 @@ resetServiceForm();
 msg("Modification annulée.");
 }
 
-/* PUBLICATION ET MODIFICATION */
+/* PUBLIER OU MODIFIER */
 
 async function publishService(){
-
-if(currentRole!=="prestataire"){
-return msg("Connecte-toi avec un compte professionnel.");
-}
+if(currentRole!=="prestataire") return msg("Connecte-toi avec un compte professionnel.");
 
 const title=document.getElementById("serviceName").value.trim();
 const description=document.getElementById("serviceText").value.trim();
@@ -508,151 +319,94 @@ const category=document.getElementById("serviceCategory").value;
 const priceValue=document.getElementById("servicePrice").value;
 const phone=document.getElementById("servicePhone").value.trim();
 
-if(!title||!description||!category){
-return msg("Remplis le titre, la description et la catégorie.");
-}
+if(!title||!description||!category) return msg("Remplis le titre, la description et la catégorie.");
+if(priceValue!==""&&(!Number.isFinite(Number(priceValue))||Number(priceValue)<0)) return msg("Prix invalide.");
 
-if(priceValue!==""&&(!Number.isFinite(Number(priceValue))||Number(priceValue)<0)){
-return msg("Le prix indiqué est invalide.");
-}
-
+try{
 const {data:{user},error:userError}=await db.auth.getUser();
+if(userError||!user) throw new Error("Reconnecte-toi.");
 
-if(userError||!user){
-return msg("Ta session a expiré. Reconnecte-toi.");
-}
-
-const serviceData={
-title,
-description,
-category,
+const item={
+title,description,category,
 price:priceValue===""?null:Number(priceValue),
 phone:phone||null
 };
 
-try{
-
 if(editingServiceId){
-
-const {error}=await db.from("services")
-.update(serviceData)
-.eq("id",editingServiceId)
-.eq("user_id",user.id);
-
-if(error){
-return msg("Erreur de modification : "+error.message);
-}
-
-resetServiceForm();
-msg("Ton annonce a été modifiée avec succès !");
-
+const {error}=await db.from("services").update(item)
+.eq("id",editingServiceId).eq("user_id",user.id);
+if(error) throw error;
+msg("Annonce modifiée avec succès !");
 }else{
-
-const {error}=await db.from("services").insert({
-...serviceData,
-user_id:user.id
-});
-
-if(error){
-return msg("Erreur de publication : "+error.message);
+const {error}=await db.from("services").insert({...item,user_id:user.id});
+if(error) throw error;
+msg("Annonce publiée avec succès !");
 }
 
 resetServiceForm();
-msg("Ton annonce a été publiée avec succès !");
-}
-
 await loadMyServices();
-
 }catch(error){
 msg("Erreur : "+error.message);
 }
 }
 
-/* MODIFIER UNE ANNONCE */
+/* MODIFIER */
 
 async function editService(id){
+if(currentRole!=="prestataire") return msg("Accès réservé aux prestataires.");
+try{
+const {data:{user}}=await db.auth.getUser();
+if(!user) throw new Error("Reconnecte-toi.");
 
-if(currentRole!=="prestataire"){
-return msg("Seuls les prestataires peuvent modifier leurs annonces.");
-}
-
-const {data:{user},error:userError}=await db.auth.getUser();
-
-if(userError||!user){
-return msg("Reconnecte-toi pour modifier cette annonce.");
-}
-
-const {data,error}=await db.from("services")
-.select("*")
-.eq("id",id)
-.eq("user_id",user.id)
-.single();
-
-if(error){
-return msg("Impossible de charger cette annonce : "+error.message);
-}
+const {data,error}=await db.from("services").select("*")
+.eq("id",id).eq("user_id",user.id).single();
+if(error) throw error;
 
 document.getElementById("serviceName").value=data.title||"";
 document.getElementById("serviceText").value=data.description||"";
 document.getElementById("serviceCategory").value=data.category||"";
 document.getElementById("servicePrice").value=data.price??"";
 document.getElementById("servicePhone").value=data.phone||"";
-
 editingServiceId=id;
 
 document.getElementById("formTitle").textContent="Modifier mon annonce";
 document.getElementById("publishButton").textContent="Enregistrer les modifications";
 document.getElementById("cancelEditButton").classList.remove("hidden");
-
-document.getElementById("proArea").scrollIntoView({
-behavior:"smooth"
-});
-
-msg("Tu peux maintenant modifier ton annonce.");
+document.getElementById("proArea").scrollIntoView({behavior:"smooth"});
+msg("Tu peux modifier ton annonce.");
+}catch(error){
+msg("Erreur : "+error.message);
+}
 }
 
-/* SUPPRIMER UNE ANNONCE */
+/* SUPPRIMER */
 
 async function deleteService(id){
-
-const confirmed=confirm(
-"Veux-tu vraiment supprimer cette annonce ? Cette action est définitive."
-);
-
-if(!confirmed)return;
-
+if(!confirm("Veux-tu vraiment supprimer cette annonce ?")) return;
+try{
 const {data:{user},error:userError}=await db.auth.getUser();
-
-if(error||!user){
-return msg("Reconnecte-toi pour supprimer cette annonce.");
-}
+if(error||!user) throw new Error("Reconnecte-toi.");
 
 const {error:deleteError}=await db.from("services")
-.delete()
-.eq("id",id)
-.eq("user_id",user.id);
+.delete().eq("id",id).eq("user_id",user.id);
+if(deleteError) throw deleteError;
 
-if(deleteError){
-return msg("Erreur de suppression : "+deleteError.message);
-}
-
-if(editingServiceId===id){
-resetServiceForm();
-}
-
-msg("Ton annonce a été supprimée.");
+if(editingServiceId===id) resetServiceForm();
+msg("Annonce supprimée.");
 await loadMyServices();
+}catch(error){
+msg("Erreur : "+error.message);
+}
 }
 
 /* AFFICHAGE DES ANNONCES */
 
-function createAnnouncement(service,showPhone=true,owner=false){
-
+function createAnnouncement(service,owner=false,showPhone=true){
 const card=document.createElement("div");
 card.className="announcement";
 
 const title=document.createElement("h4");
-title.textContent=service.title;
+title.textContent=service.title||"Service";
 card.appendChild(title);
 
 const description=document.createElement("p");
@@ -666,9 +420,7 @@ card.appendChild(category);
 const price=document.createElement("p");
 price.className="price";
 price.textContent=service.price!==null&&service.price!==undefined
-?Number(service.price).toLocaleString("fr-FR")+" €"
-:"Prix à convenir";
-
+?Number(service.price).toLocaleString("fr-FR")+" €":"Prix à convenir";
 card.appendChild(price);
 
 if(showPhone&&service.phone){
@@ -677,58 +429,43 @@ phone.textContent="Téléphone : "+service.phone;
 card.appendChild(phone);
 }
 
+if(service.created_at){
 const date=document.createElement("p");
 date.className="small";
-date.textContent=service.created_at
-?"Publié le "+new Date(service.created_at).toLocaleDateString("fr-FR")
-:"Date non disponible";
+date.textContent="Publié le "+new Date(service.created_at).toLocaleDateString("fr-FR");
 card.appendChild(date);
+}
 
 if(owner){
-
 const actions=document.createElement("div");
 actions.className="actions";
-
 const edit=document.createElement("button");
 edit.className="edit-btn";
 edit.textContent="✏️ Modifier";
 edit.onclick=()=>editService(service.id);
-
 const remove=document.createElement("button");
 remove.className="delete-btn";
 remove.textContent="🗑️ Supprimer";
 remove.onclick=()=>deleteService(service.id);
-
 actions.append(edit,remove);
 card.appendChild(actions);
 }
-
 return card;
 }
 
-/* CHARGER MES ANNONCES */
+/* MES ANNONCES */
 
 async function loadMyServices(){
-
 const container=document.getElementById("myServices");
 container.replaceChildren();
 
+try{
 const {data:{user},error:userError}=await db.auth.getUser();
+if(userError||!user) throw new Error("Reconnecte-toi.");
 
-if(userError||!user){
-container.textContent="Reconnecte-toi pour voir tes annonces.";
-return;
-}
-
-const {data,error}=await db.from("services")
-.select("*")
-.eq("user_id",user.id)
-.order("created_at",{ascending:false});
-
-if(error){
-container.textContent="Impossible de charger tes annonces : "+error.message;
-return;
-}
+const {data,error}=await db.from("services").select("*")
+.eq("user_id",user.id).order("created_at",{ascending:false});
+if(error) throw error;
 
 if(!data||data.length===0){
 const empty=document.createElement("p");
@@ -737,21 +474,73 @@ empty.textContent="Tu n’as pas encore publié d’annonce.";
 container.appendChild(empty);
 return;
 }
-
-data.forEach(service=>{
-container.appendChild(createAnnouncement(service,true,true));
-});
+data.forEach(item=>container.appendChild(createAnnouncement(item,true,true)));
+}catch(error){
+container.textContent="Erreur de chargement : "+error.message;
+}
 }
 
 /* RECHERCHE PAR CATÉGORIE */
 
 async function openService(category){
-
-if(currentRole!=="particulier")return;
-
-currentCategory=category;
+if(currentRole!=="particulier") return;
 
 document.getElementById("serviceTitle").textContent=category;
-
 document.getElementById("serviceDescription").textContent=
-"Découvre les professionnels proposa
+"Découvre les professionnels proposant des services de "+category+".";
+show("serviceDetails");
+
+const container=document.getElementById("professionals");
+container.textContent="Recherche des professionnels...";
+
+try{
+const {data,error}=await db.from("services")
+.select("id,title,description,category,price,phone,created_at")
+.eq("category",category).order("created_at",{ascending:false});
+if(error) throw error;
+
+container.replaceChildren();
+if(!data||data.length===0){
+const empty=document.createElement("p");
+empty.className="empty";
+empty.textContent="Aucun professionnel n'a encore publié d'annonce dans cette catégorie.";
+container.appendChild(empty);
+return;
+}
+data.forEach(item=>container.appendChild(createAnnouncement(item,false,true)));
+}catch(error){
+container.textContent="Erreur de chargement : "+error.message;
+}
+}
+
+function backToServices(){
+show("dashboard");
+}
+
+/* DÉCONNEXION */
+
+async function logout(){
+try{
+const {error}=await db.auth.signOut({scope:"local"});
+if(error) throw error;
+}catch(error){
+msg("Erreur de déconnexion : "+error.message);
+return;
+}
+currentRole=null;
+editingServiceId=null;
+document.getElementById("loginEmail").value="";
+document.getElementById("loginPassword").value="";
+show("home");
+msg("Déconnexion réussie.");
+}
+
+/* VÉRIFICATION DU CHARGEMENT */
+
+if(!window.supabase){
+document.getElementById("message").textContent=
+"Erreur : le service de connexion n'a pas pu être chargé. Vérifie ta connexion Internet.";
+}
+</script>
+</body>
+</html>
